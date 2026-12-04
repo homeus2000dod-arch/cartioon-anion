@@ -1,17 +1,221 @@
-<!doctype html>
-<html lang="ar" dir="rtl"><head><head>
-    <meta name="google-site-verification" content="VuR0EJ-S1i5aufYdXCgrQ7rufEjj48jBUCSGy_d64Jc" />
 
-    <!-- بقية إعدادات الموقع -->
-</head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#07100b"><meta name="description" content="CARTIOON-ANUON — عالم الأنمي والكرتون والأفلام والألعاب."><link rel="icon" href="favicon.ico" sizes="any"><link rel="icon" type="image/png" sizes="64x64" href="favicon.png"><link rel="apple-touch-icon" href="favicon.png"><link rel="manifest" href="manifest.webmanifest"><title>CARTIOON-ANUON</title><link rel="stylesheet" href="style.css"></head>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="google-site-verification" content="VuR0EJ-S1i5aufYdXCgrQ7rufEjj48jBUCSGy_d64Jc">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#07100b">
+<meta name="description" content="CARTIOON-ANUON — عالم الأنمي والكرتون والأفلام والألعاب.">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="64x64" href="favicon.png">
+<link rel="apple-touch-icon" href="favicon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<title>CARTIOON-ANUON</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
 <body>
-<header class="topbar"><a class="brand" href="#home" aria-label="CARTIOON-ANUON الرئيسية"><img src="assets/cartioon-anion-logo-animated.webp" alt="شعار CARTIOON و ANUON بالتاجين الذهبيين" width="120" height="80" fetchpriority="high" decoding="async" draggable="false"></a><nav class="main-nav"><a href="#home" data-nav="home">الرئيسية</a><a href="#anime" data-nav="anime">الأنمي</a><a href="#cartoon" data-nav="cartoon">الكرتون</a><a href="#movies" data-nav="movies">الأفلام</a><a href="#series" data-nav="series">المسلسلات</a><a class="anion-link" href="#anion" data-nav="anion">AniOn للألعاب</a></nav><div class="header-actions"><button id="commandBtn" class="outline" title="بحث سريع Ctrl+K">⌕</button><button id="favoritesBtn" class="outline">♡ المفضلة</button><button id="loginOpen" class="outline">👤 دخول</button><label class="theme-control" title="اختر لون الموقع"><span class="theme-label">🎨 لون الموقع</span><select id="themeSelect" aria-label="لون الموقع"><option value="#8cff38">أخضر نيون</option><option value="#39d5ff">أزرق</option><option value="#c58cff">بنفسجي</option><option value="#ff6384">وردي</option><option value="#ffb347">برتقالي</option></select></label><button id="adminToggle" class="outline">＋ إضافة</button></div></header>
+<header class="topbar">
+<a class="brand" href="#home" aria-label="CARTIOON-ANUON الرئيسية">
+<img src="assets/cartioon-anion-logo-animated.webp" alt="شعار CARTIOON و ANUON بالتاجين الذهبيين" width="120" height="80" fetchpriority="high" decoding="async" draggable="false">
+</a>
+
+<nav class="main-nav">
+<a href="#home" data-nav="home">الرئيسية</a>
+<a href="#anime" data-nav="anime">الأنمي</a>
+<a href="#cartoon" data-nav="cartoon">الكرتون</a>
+<a href="#movies" data-nav="movies">الأفلام</a>
+<a href="#series" data-nav="series">المسلسلات</a>
+<a class="anion-link" href="#anion" data-nav="anion">AniOn للألعاب</a>
+</nav>
+
+<div class="header-actions">
+<button id="commandBtn" class="outline" title="بحث سريع Ctrl+K">⌕</button>
+<button id="favoritesBtn" class="outline">♡ المفضلة</button>
+<button id="loginOpen" class="outline">👤 دخول</button>
+
+<label class="theme-control" title="اختر لون الموقع">
+<span class="theme-label">🎨 لون الموقع</span>
+<select id="themeSelect" aria-label="لون الموقع">
+<option value="#8cff38">أخضر نيون</option>
+<option value="#39d5ff">أزرق</option>
+<option value="#c58cff">بنفسجي</option>
+<option value="#ff6384">وردي</option>
+<option value="#ffb347">برتقالي</option>
+</select>
+</label>
+
+<button id="adminToggle" class="outline">＋ إضافة</button>
+</div>
+</header>
+
 <main id="app" tabindex="-1"></main>
-<footer><span>© 2026 CARTIOON-ANUON</span><span>عالمك الترفيهي، منظّم كما تحب</span><button id="topBtn" class="text-btn">↑ إلى الأعلى</button></footer>
+
+<footer>
+<span>© 2026 CARTIOON-ANUON</span>
+<span>عالمك الترفيهي، منظّم كما تحب</span>
+<button id="topBtn" class="text-btn">↑ إلى الأعلى</button>
+</footer>
+
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<dialog id="commandDialog" class="command-dialog"><form method="dialog"><button class="dialog-close" aria-label="إغلاق">×</button></form><h2>البحث الذكي</h2><p>ابحث في الأنمي والكرتون والأفلام والمسلسلات والألعاب من مكان واحد.</p><input id="globalSearch" type="search" placeholder="اكتب اسم ما تبحث عنه…" autocomplete="off"><div id="commandResults" class="command-results"></div><small>اختصار لوحة المفاتيح: Ctrl + K</small></dialog>
-<dialog id="loginDialog" class="login-dialog"><button type="button" id="loginClose" class="dialog-close" aria-label="إغلاق">×</button><section id="loginStep"><span class="eyebrow">CARTIOON ACCOUNT</span><h2>أهلاً بك في عالمك ✨</h2><p class="login-sub">سجّل الدخول أو تابع كزائر.</p><form id="loginForm" class="login-form"><input id="accountName" autocomplete="username" placeholder="البريد الإلكتروني أو اسم الحساب" aria-label="الحساب"><input id="accountPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور"><button class="primary" type="submit">تسجيل الدخول</button></form><div class="login-or">أو تابع باستخدام</div><div class="provider-row"><button type="button" data-provider="Google">Google</button><button type="button" data-provider="Apple">Apple</button></div><button type="button" class="soft-btn phone-login" id="phoneLoginOpen">📱 أدخل رقمك</button><form id="phoneForm" class="login-form" hidden><input id="phoneNumber" type="tel" autocomplete="tel" placeholder="رقم الهاتف مع مفتاح الدولة"><button class="primary" type="submit">متابعة برقم الهاتف</button><small class="login-footnote">إرسال رمز التحقق يحتاج ربط خدمة رسائل ومصادقة.</small></form><button type="button" id="guestContinue" class="guest-link">المتابعة كزائر</button><p class="login-footnote">واجهة تسجيل الدخول جاهزة للتصميم التجريبي؛ ربط الحسابات الحقيقي يحتاج خدمة مصادقة آمنة.</p></section><section id="nicknameStep" hidden><span class="eyebrow">وضع الخصوصية 🤫</span><h2>اسمك المستعار</h2><p class="nickname-message">أنت لا تريد أن يعرفك أنك تشاهد الأنمي و الكرتون 🧐إذاً لتبقي هذا الأمر سراً أكتب إسم مستعار مثلاً (أ,تاكو أنمي و كرتون أو أكتب إسماً من إختراعك فليبقى هذا سراً بيننا🤫)</p><form id="nicknameForm" class="login-form"><input id="nicknameInput" maxlength="28" required placeholder="اكتب اسمك المستعار هنا…"><button class="primary" type="submit">حفظ الاسم والمتابعة</button></form><button type="button" id="nicknameSkip" class="guest-link">تخطي الآن</button></section></dialog>
-<dialog id="liveDialog" class="command-dialog"><form method="dialog"><button class="dialog-close" aria-label="إغلاق">×</button></form><h2>📡 البث المباشر</h2><p>مساحة البث المباشر جاهزة للربط. أضف رابط بث تملك حق عرضه، وسنتمكن من عرضه هنا. لا يوجد بث متصل حالياً.</p><button class="soft-btn" id="liveClose">إغلاق</button></dialog>
-<dialog id="siteInstallDialog" class="command-dialog install-dialog"><button type="button" class="dialog-close" id="siteInstallClose" aria-label="إغلاق">×</button><span class="eyebrow">CARTIOON · INSTALL</span><h2>⬇ ثبّت CARTIOON على جهازك</h2><p>اختر جهازك. التثبيت يضيف الموقع إلى الشاشة أو قائمة التطبيقات؛ لا يعني تنزيل ملف EXE أو APK مستقل.</p><div class="install-choice"><article><strong>📱 هاتف Android</strong><p>افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p></article><article><strong>🍎 iPhone / iPad</strong><p>اضغط مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».</p></article><article><strong>💻 حاسوب Windows / Mac</strong><p>افتح قائمة المتصفح، واختر «تثبيت CARTIOON» أو رمز التثبيت بجانب شريط العنوان إن ظهر.</p></article></div><button type="button" class="primary" id="installSiteNow">جرّب التثبيت الآن</button></dialog>
-<dialog id="adminDialog" class="admin-dialog"><form id="addForm"><button type="button" id="adminClose" class="dialog-close" aria-label="إغلاق">×</button><h2>إضافة محتوى إلى المكتبة</h2><label>الاسم<input id="newTitle" required maxlength="90"></label><label>القسم<select id="newType"><option value="anime">أنمي</option><option value="cartoon">كرتون</option><option value="movie">أفلام</option><option value="series">مسلسلات</option></select></label><label>رابط الغلاف (اختياري)<input id="newCover" type="url" placeholder="https://..."></label><label>رابط فيديو من الإنترنت (اختياري)<input id="newUrl" type="url" placeholder="رابط MP4 مباشر أو رابط تضمين مسموح"></label><label class="upload-field">أو اختر فيديو من حاسوبك<input id="newVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogv,.ogg"></label><label>رابط تحميل الحلقة بجودة 360p (اختياري)<input id="download360" type="url" placeholder="https://..."></label><label>رابط تحميل الحلقة بجودة 480p (اختياري)<input id="download480" type="url" placeholder="https://..."></label><label>رابط تحميل الحلقة بجودة 720p (اختياري)<input id="download720" type="url" placeholder="https://..."></label><label>رابط تحميل الحلقة بجودة 1080p (اختياري)<input id="download1080" type="url" placeholder="https://..."></label><label>وصف مختصر<textarea id="newDescription" maxlength="280"></textarea></label><div class="app-link-setting"><label>رابط تنزيل تطبيق AniOn (APK) — اختياري<input id="anionAppUrl" type="url" placeholder="ضع رابط ملف التطبيق الرسمي هنا"></label><button type="button" class="soft-btn" id="saveAppLink">حفظ رابط التطبيق</button></div><p class="note">يمكنك إضافة فيديو من جهازك أو رابط فيديو تملك حق استخدامه. الملفات المحلية تُحفظ داخل هذا المتصفح فقط؛ لكي يراها الزوار من أجهزتهم نحتاج مساحة تخزين وخادماً متصلين بالموقع. أضف كل حلقة كعنصر مستقل حالياً.</p><button class="primary" type="submit">إضافة إلى المكتبة</button></form></dialog>
-<script src="app.js" defer></script></body></html>
+
+<dialog id="commandDialog" class="command-dialog">
+<form method="dialog">
+<button class="dialog-close" aria-label="إغلاق">×</button>
+</form>
+<h2>البحث الذكي</h2>
+<p>ابحث في الأنمي والكرتون والأفلام والمسلسلات والألعاب من مكان واحد.</p>
+<input id="globalSearch" type="search" placeholder="اكتب اسم ما تبحث عنه…" autocomplete="off">
+<div id="commandResults" class="command-results"></div>
+<small>اختصار لوحة المفاتيح: Ctrl + K</small>
+</dialog>
+
+<dialog id="loginDialog" class="login-dialog">
+<button type="button" id="loginClose" class="dialog-close" aria-label="إغلاق">×</button>
+
+<section id="loginStep">
+<span class="eyebrow">CARTOON ACCOUNT</span>
+<h2>أهلاً بك في عالمك ✨</h2>
+<p class="login-sub">سجّل الدخول أو تابع كزائر.</p>
+
+<form id="loginForm" class="login-form">
+<input id="accountName" autocomplete="username" placeholder="البريد الإلكتروني أو اسم الحساب" aria-label="الحساب">
+<input id="accountPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور">
+<button class="primary" type="submit">تسجيل الدخول</button>
+</form>
+
+<div class="login-or">أو تابع باستخدام</div>
+
+<div class="provider-row">
+<button type="button" data-provider="Google">Google</button>
+<button type="button" data-provider="Apple">Apple</button>
+</div>
+
+<button type="button" class="soft-btn phone-login" id="phoneLoginOpen">📱 أدخل رقمك</button>
+
+<form id="phoneForm" class="login-form" hidden>
+<input id="phoneNumber" type="tel" autocomplete="tel" placeholder="رقم الهاتف مع مفتاح الدولة">
+<button class="primary" type="submit">متابعة برقم الهاتف</button>
+<small class="login-footnote">إرسال رمز التحقق يحتاج ربط خدمة رسائل ومصادقة.</small>
+</form>
+
+<button type="button" id="guestContinue" class="guest-link">المتابعة كزائر</button>
+<p class="login-footnote">واجهة تسجيل الدخول جاهزة للتصميم التجريبي؛ ربط الحسابات الحقيقي يحتاج خدمة مصادقة آمنة.</p>
+</section>
+
+<section id="nicknameStep" hidden>
+<span class="eyebrow">وضع الخصوصية 🤫</span>
+<h2>اسمك المستعار</h2>
+<p class="nickname-message">أنت لا تريد أن يعرف أحد أنك تشاهد الأنمي والكرتون 🧐 إذاً لتبقي هذا الأمر سراً اكتب اسماً مستعاراً، مثلاً: أوتاكو أنمي وكرتون، أو اختر اسماً من اختراعك فليبقى هذا سراً بيننا 🤫</p>
+
+<form id="nicknameForm" class="login-form">
+<input id="nicknameInput" maxlength="28" required placeholder="اكتب اسمك المستعار هنا…">
+<button class="primary" type="submit">حفظ الاسم والمتابعة</button>
+</form>
+
+<button type="button" id="nicknameSkip" class="guest-link">تخطي الآن</button>
+</section>
+</dialog>
+
+<dialog id="liveDialog" class="command-dialog">
+<form method="dialog">
+<button class="dialog-close" aria-label="إغلاق">×</button>
+</form>
+<h2>📡 البث المباشر</h2>
+<p>مساحة البث المباشر جاهزة للربط. أضف رابط بث تملك حق عرضه، وسنتمكن من عرضه هنا. لا يوجد بث متصل حالياً.</p>
+<button class="soft-btn" id="liveClose">إغلاق</button>
+</dialog>
+
+<dialog id="siteInstallDialog" class="command-dialog install-dialog">
+<button type="button" class="dialog-close" id="siteInstallClose" aria-label="إغلاق">×</button>
+<span class="eyebrow">CARTIOON · INSTALL</span>
+<h2>⬇ ثبّت CARTIOON على جهازك</h2>
+<p>اختر جهازك. التثبيت يضيف الموقع إلى الشاشة أو قائمة التطبيقات؛ لا يعني تنزيل ملف EXE أو APK مستقل.</p>
+
+<div class="install-choice">
+<article>
+<strong>📱 هاتف Android</strong>
+<p>افتح قائمة المتصفح ⋮ ثم اختر «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+</article>
+
+<article>
+<strong>🍎 iPhone / iPad</strong>
+<p>اضغط مشاركة في Safari ثم «إضافة إلى الشاشة الرئيسية».</p>
+</article>
+
+<article>
+<strong>💻 حاسوب Windows / Mac</strong>
+<p>افتح قائمة المتصفح، واختر «تثبيت CARTIOON» أو رمز التثبيت بجانب شريط العنوان إن ظهر.</p>
+</article>
+</div>
+
+<button type="button" class="primary" id="installSiteNow">جرّب التثبيت الآن</button>
+</dialog>
+
+<dialog id="adminDialog" class="admin-dialog">
+<form id="addForm">
+<button type="button" id="adminClose" class="dialog-close" aria-label="إغلاق">×</button>
+<h2>إضافة محتوى إلى المكتبة</h2>
+
+<label>الاسم
+<input id="newTitle" required maxlength="90">
+</label>
+
+<label>القسم
+<select id="newType">
+<option value="anime">أنمي</option>
+<option value="cartoon">كرتون</option>
+<option value="movie">أفلام</option>
+<option value="series">مسلسلات</option>
+</select>
+</label>
+
+<label>رابط الغلاف (اختياري)
+<input id="newCover" type="url" placeholder="https://...">
+</label>
+
+<label>رابط فيديو من الإنترنت (اختياري)
+<input id="newUrl" type="url" placeholder="رابط MP4 مباشر أو رابط تضمين مسموح">
+</label>
+
+<label class="upload-field">أو اختر فيديو من حاسوبك
+<input id="newVideoFile" type="file" accept="video/mp4,video/webm,video/ogg,.mp4,.webm,.ogv,.ogg">
+</label>
+
+<label>رابط تحميل الحلقة بجودة 360p (اختياري)
+<input id="download360" type="url" placeholder="https://...">
+</label>
+
+<label>رابط تحميل الحلقة بجودة 480p (اختياري)
+<input id="download480" type="url" placeholder="https://...">
+</label>
+
+<label>رابط تحميل الحلقة بجودة 720p (اختياري)
+<input id="download720" type="url" placeholder="https://...">
+</label>
+
+<label>رابط تحميل الحلقة بجودة 1080p (اختياري)
+<input id="download1080" type="url" placeholder="https://...">
+</label>
+
+<label>وصف مختصر
+<textarea id="newDescription" maxlength="280"></textarea>
+</label>
+
+<div class="app-link-setting">
+<label>رابط تنزيل تطبيق AniOn (APK) — اختياري
+<input id="anionAppUrl" type="url" placeholder="ضع رابط ملف التطبيق الرسمي هنا">
+</label>
+<button type="button" class="soft-btn" id="saveAppLink">حفظ رابط التطبيق</button>
+</div>
+
+<p class="note">يمكنك إضافة فيديو من جهازك أو رابط فيديو تملك حق استخدامه. الملفات المحلية تُحفظ داخل هذا المتصفح فقط؛ لكي يراها الزوار من أجهزتهم نحتاج مساحة تخزين وخادماً متصلين بالموقع. أضف كل حلقة كعنصر مستقل حالياً.</p>
+
+<button class="primary" type="submit">إضافة إلى المكتبة</button>
+</form>
+</dialog>
+
+<script src="app.js" defer></script>
+</body>
+</html>
