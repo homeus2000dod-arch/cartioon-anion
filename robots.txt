@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://homeus2000dod-arch.github.io/cartioon-anion/sitemap.xml
