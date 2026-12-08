@@ -139,3 +139,39 @@ function showNickname(){ $('#loginStep').hidden=true;$('#nicknameStep').hidden=f
 $('#loginOpen').onclick=()=>{ $('#loginStep').hidden=false;$('#nicknameStep').hidden=true;$('#loginDialog').showModal(); };$('#loginClose').onclick=()=>$('#loginDialog').close();$('#loginForm').onsubmit=e=>{e.preventDefault();if(!$('#accountName').value.trim()||!$('#accountPassword').value){notify('أدخل الحساب وكلمة المرور');return}loginMode='account';notify('هذه واجهة تجريبية؛ لم يتم التحقق من الحساب');showNickname()};$('#guestContinue').onclick=()=>{loginMode='guest';showNickname()};$('#phoneLoginOpen').onclick=()=>{$('#phoneForm').hidden=false;$('#phoneNumber').focus()};$('#phoneForm').onsubmit=e=>{e.preventDefault();if(!$('#phoneNumber').value.trim()){notify('أدخل رقم الهاتف');return}loginMode='phone-demo';notify('لم يتم إرسال رمز؛ خدمة الرسائل غير مربوطة بعد');showNickname()};$('#nicknameForm').onsubmit=e=>{e.preventDefault();let nickname=$('#nicknameInput').value.trim();if(!nickname)return;profile={nickname,mode:loginMode,updatedAt:Date.now()};save('cartioonProfile',profile);$('#loginDialog').close();$('#loginOpen').textContent='👤 '+nickname;notify('مرحباً بك يا '+nickname+' 🤫')};$('#nicknameSkip').onclick=()=>{$('#loginDialog').close();notify('يمكنك اختيار اسم مستعار لاحقاً')};document.querySelectorAll('[data-provider]').forEach(b=>b.onclick=()=>notify('ربط '+b.dataset.provider+' يحتاج إعداد مصادقة آمنة أولاً'));$('#liveClose').onclick=()=>$('#liveDialog').close();
 const themeSelect=$('#themeSelect');const THEME_PALETTES={'#8cff38':['#8cff38','#07100b','#101d15','#14251a','#294331'],'#39d5ff':['#39d5ff','#071018','#101b25','#142532','#294554'],'#c58cff':['#c58cff','#10091a','#1b1225','#251832','#49345f'],'#ff6384':['#ff6384','#18090e','#251018','#321621','#633344'],'#ffb347':['#ffb347','#171006','#24190d','#302111','#5b4325']};function applyTheme(accent){let t=THEME_PALETTES[accent]||THEME_PALETTES['#8cff38'];['--green','--bg','--panel','--panel2','--line'].forEach((k,i)=>document.documentElement.style.setProperty(k,t[i]));document.querySelector('meta[name=theme-color]')?.setAttribute('content',t[1]);themeSelect.value=accent}const savedTheme=localStorage.getItem('cartioonTheme');applyTheme(savedTheme||'#8cff38');themeSelect.onchange=()=>{applyTheme(themeSelect.value);save('cartioonTheme',themeSelect.value);notify('تم تغيير ألوان الموقع وحفظ اختيارك 🎨')};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e});$('#siteInstallClose')?.addEventListener('click',()=>$('#siteInstallDialog').close());$('#installSiteNow')?.addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('#siteInstallDialog').close()}else notify('افتح قائمة المتصفح واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية. على iPhone استخدم مشاركة ثم إضافة إلى الشاشة الرئيسية.')});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});document.addEventListener('click',e=>{let clear=e.target.closest('[data-clear-history]');if(clear){delete history[clear.dataset.clearHistory];save('cartioonHistory',history);home();notify('أُزيل العمل من متابعة المشاهدة')}let hide=e.target.closest('[data-hide-recent]');if(hide){e.preventDefault();$('.recent-section')?.remove()}});if(profile?.nickname)$('#loginOpen').textContent='👤 '+profile.nickname;route();
+
+
+// إدارة المكتبة المحلية — تعديل بيانات العناصر المضافة وحذفها من هذا المتصفح.
+(function initLocalLibraryManager(){
+  const dialog=$('#adminDialog');
+  if(!dialog||dialog.querySelector('#localLibraryManager'))return;
+  const panel=document.createElement('section');
+  panel.id='localLibraryManager';
+  panel.className='local-library-manager';
+  panel.innerHTML='<div class="library-manager-head"><div><span class="eyebrow">LIBRARY CONTROL</span><h3>إدارة العناصر المضافة</h3><p>يمكنك تعديل بيانات الإضافات أو حذفها من هذه المكتبة المحلية.</p></div><button type="button" class="soft-btn" id="refreshLocalLibrary">تحديث القائمة</button></div><div id="localLibraryItems"></div><small class="note">تنبيه: هذه التغييرات محفوظة في هذا المتصفح فقط، وليست متزامنة مع أجهزة الزوار.</small>';
+  dialog.appendChild(panel);
+  const list=panel.querySelector('#localLibraryItems');
+  function render(){
+    list.innerHTML=custom.length?custom.slice().sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(x=>'<article class="library-manager-item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(TYPE[x.type]||x.type)+(x.weekly?' · حلقات أسبوعية':'')+'</small></div><div class="library-manager-actions"><button type="button" class="soft-btn" data-edit-local="'+esc(x.id)+'">تعديل</button><button type="button" class="soft-btn danger-btn" data-delete-local="'+esc(x.id)+'">حذف</button></div></article>').join(''):'<p class="empty">لم تضف محتوى مخصصاً بعد.</p>';
+  }
+  panel.querySelector('#refreshLocalLibrary').addEventListener('click',render);
+  list.addEventListener('click',e=>{
+    const edit=e.target.closest('[data-edit-local]');
+    const del=e.target.closest('[data-delete-local]');
+    if(edit){
+      const item=custom.find(x=>x.id===edit.dataset.editLocal);if(!item)return;
+      const title=prompt('عدّل اسم العمل:',item.title);if(title===null)return;
+      const description=prompt('عدّل الوصف:',item.description||'');if(description===null)return;
+      item.title=title.trim()||item.title;item.description=description.trim();
+      item.weekly=confirm('هل تريد إظهار شارة «حلقات أسبوعية»؟');
+      save('cartioonTitles',custom);render();notify('تم تحديث بيانات العمل على هذا الجهاز');
+    }
+    if(del){
+      const item=custom.find(x=>x.id===del.dataset.deleteLocal);if(!item)return;
+      if(!confirm('هل تريد حذف «'+item.title+'» من المكتبة المحلية؟'))return;
+      custom=custom.filter(x=>x.id!==item.id);save('cartioonTitles',custom);render();notify('تم حذف العمل من هذه المكتبة المحلية');
+      if(location.hash==='#'+item.id)location.hash='home';
+    }
+  });
+  $('#adminToggle').addEventListener('click',render);
+})();
