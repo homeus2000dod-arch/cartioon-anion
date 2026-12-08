@@ -97,3 +97,19 @@
 @media(prefers-reduced-motion:reduce){.brand img{animation:none}}
 @media(max-width:760px){.brand img{width:102px;max-height:64px}}
 @media(max-width:460px){.brand img{width:86px;max-height:56px}}
+
+/* CARTIOON factory design pass: seasonal identity, featured slider, weekly labels */
+.brand{display:flex;align-items:center;gap:7px}.brand img{width:112px;height:auto;object-fit:contain}.season-mark{color:#ffd66b;font-size:23px;text-shadow:0 0 15px #ffc84d88;animation:seasonTwinkle 2.8s ease-in-out infinite}
+@keyframes seasonTwinkle{50%{opacity:.45;transform:rotate(35deg) scale(.86)}}
+.season-control{display:flex;align-items:center;gap:5px;border:1px solid #45634a;background:#122319;color:#dff4dc;border-radius:10px;padding:5px 7px;font-size:10px}.season-control select{max-width:75px;background:transparent;border:0;color:var(--green);font:700 10px Cairo;outline:none}.season-control option{background:#101d15;color:#fff}
+body[data-season="ramadan"] .season-mark:after{content:"☾";margin-inline-start:4px;color:#f5d77b}
+body[data-season="eid"] .season-mark:after{content:"✧";margin-inline-start:4px;color:#f5d77b}
+.featured-slider{position:relative;margin:22px max(4vw,16px) 0;min-height:260px;border:1px solid #45613b;border-radius:20px;overflow:hidden;background:linear-gradient(115deg,#203d27,#0b170f 65%);box-shadow:0 20px 55px #0005}
+.featured-slide{display:none;min-height:260px;padding:clamp(24px,5vw,48px);align-items:center;justify-content:space-between;gap:20px;isolation:isolate;position:relative}
+.featured-slide.active{display:flex;animation:slideFade .45s ease}
+.featured-slide:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 18% 45%,var(--slide-glow,#82c64c55),transparent 34%),linear-gradient(100deg,transparent,#07100b 80%)}
+.featured-slide-copy{max-width:600px}.featured-slide .eyebrow{letter-spacing:1px}.featured-slide h2{font-size:clamp(25px,4vw,42px);margin:9px 0;line-height:1.35}.featured-slide p{color:#c0d0c0;line-height:1.9;font-size:13px;max-width:540px}.featured-art{font-size:clamp(65px,10vw,118px);filter:drop-shadow(0 12px 22px #0009);padding:0 4vw}.featured-controls{position:absolute;bottom:17px;inset-inline-start:20px;display:flex;align-items:center;gap:8px;z-index:3}.featured-controls button{width:34px;height:34px;border-radius:50%;border:1px solid #78966b;background:#102016;color:#fff;cursor:pointer}.featured-dots{display:flex;gap:5px}.featured-dots button{width:7px;height:7px;padding:0;border:0;background:#ffffff55}.featured-dots button.active{width:20px;border-radius:8px;background:var(--green)}
+@keyframes slideFade{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:none}}
+.poster-card{isolation:isolate}.weekly-badge{position:absolute;z-index:4;top:9px;right:8px;background:#e7c76b;color:#241b08;border:1px solid #fff2bd;border-radius:20px;padding:4px 8px;font:800 9px Cairo;box-shadow:0 3px 12px #0007}
+.recent-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:12px}.recent-grid .poster-card{flex:0 0 clamp(125px,16vw,180px);scroll-snap-align:start}
+@media(max-width:760px){.featured-slider{margin-top:12px;min-height:230px}.featured-slide{min-height:230px;padding:24px 18px}.featured-art{font-size:65px;padding:0}.featured-slide p{font-size:11px}.season-control{font-size:9px}}
