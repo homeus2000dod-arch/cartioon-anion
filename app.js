@@ -1,13 +1,13 @@
 const TYPE={anime:'الأنمي',cartoon:'الكرتون',movie:'الأفلام',series:'المسلسلات'};
 const COVERS={conan:['🔎','#355b35','#101b16'],dragonball:['🐉','#a45c22','#20120c'],dbz:['🔥','#8d3b1e','#170d0b'],dbsuper:['✨','#435f9c','#11182b'],beyblade:['🌀','#376b8b','#0c1721'],hunter:['🎯','#526d37','#101a0c'],onepiece:['🏴‍☠️','#79502c','#1b130c'],naruto:['🍃','#9a6028','#211309'],pokemon:['⚡','#8a7730','#17170c'],avatar:['🌊','#276c7b','#0b1c24'],ben10:['⌚','#347d43','#0c1d11'],spongebob:['🍍','#a58b2e','#211b0a'],tomjerry:['🐱','#80634a','#1c1510'],sherlock:['🕵️','#546d76','#11191d'],kungfu:['🐼','#a56a2b','#21160d'],spiderverse:['🕷️','#863e5b','#1b0d18'],walle:['🤖','#8a7840','#1b1b0e'],howl:['🏰','#4e668e','#111827']};
 const BASE=[
-{id:'conan',title:'المحقق كونان',type:'anime',weekly:true,description:'مغامرات المحقق الصغير في قضايا الغموض والألغاز.',episodes:25},
+{id:'conan',title:'المحقق كونان',type:'anime',description:'مغامرات المحقق الصغير في قضايا الغموض والألغاز.',episodes:25},
 {id:'dragonball',title:'Dragon Ball — دراغون بول',type:'anime',description:'بدايات مغامرات غوكو ورحلته بحثاً عن كرات التنين.'},
 {id:'dbz',title:'Dragon Ball Z — دراغون بول زد',type:'anime',description:'ملحمة السايان وفريزا وسيل وماجين بو.'},
 {id:'dbsuper',title:'Dragon Ball Super — دراغون بول سوبر',type:'anime',description:'مغامرات غوكو ورفاقه بعد أحداث Z.'},
 {id:'beyblade',title:'Beyblade Burst — بي باتل',type:'anime',description:'منافسات البلابل والبطولات.'},
 {id:'hunter',title:'Hunter × Hunter — القناص',type:'anime',description:'رحلة غون وأصدقائه في عالم الصيادين.'},
-{id:'onepiece',title:'One Piece — ون بيس',type:'anime',weekly:true,description:'رحلة لوفي وطاقم قبعة القش.'},
+{id:'onepiece',title:'One Piece — ون بيس',type:'anime',description:'رحلة لوفي وطاقم قبعة القش.'},
 {id:'naruto',title:'Naruto — ناروتو',type:'anime',description:'رحلة ناروتو ليصبح الهوكاجي.'},
 {id:'pokemon',title:'Pokémon — بوكيمون',type:'anime',description:'مغامرات المدربين والبوكيمونات.'},
 {id:'avatar',title:'Avatar: The Last Airbender — أفاتار',type:'cartoon',description:'رحلة آنغ لإتقان العناصر وإعادة التوازن.'},
