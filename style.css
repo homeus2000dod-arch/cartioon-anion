@@ -145,3 +145,5 @@ body[data-season="eid"] .season-mark:after{content:"✧";margin-inline-start:4px
 .player-panel{border-color:#35523a}.player-screen{border-radius:12px;border-color:#39553b;background:radial-gradient(circle at 50% 40%,#1b3520,#030704 76%)}.player-meta{padding:12px 3px 2px}.player-meta strong{font-size:12px}
 .episode-download{margin-top:13px}.download-episode-btn{border:1px solid #466b3d;background:#172b1b;color:#dff6d7;border-radius:9px;padding:9px 13px;font:700 11px Cairo;cursor:pointer}
 @media(max-width:760px){.detail-hero{margin:8px 14px 20px;padding:16px}.detail-hero .detail-cover{width:105px}.detail-hero .detail-info h1{font-size:23px}.detail-hero .detail-info p{font-size:11px}.watch-section-title h2{font-size:17px}}
+
+.season-admin-control{display:grid;gap:6px;padding:12px;border:1px solid #45634a;border-radius:10px;background:#122319;color:#dcebd9;font-size:11px}.season-admin-control select{width:100%;background:#0e1b13;border:1px solid var(--line);color:#f5fff2;border-radius:9px;padding:9px;font:12px Cairo}.season-admin-control small{color:var(--muted);font-size:10px}
