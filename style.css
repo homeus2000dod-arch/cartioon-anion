@@ -113,3 +113,5 @@ body[data-season="eid"] .season-mark:after{content:"✧";margin-inline-start:4px
 .poster-card{isolation:isolate}.weekly-badge{position:absolute;z-index:4;top:9px;right:8px;background:#e7c76b;color:#241b08;border:1px solid #fff2bd;border-radius:20px;padding:4px 8px;font:800 9px Cairo;box-shadow:0 3px 12px #0007}
 .recent-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:12px}.recent-grid .poster-card{flex:0 0 clamp(125px,16vw,180px);scroll-snap-align:start}
 @media(max-width:760px){.featured-slider{margin-top:12px;min-height:230px}.featured-slide{min-height:230px;padding:24px 18px}.featured-art{font-size:65px;padding:0}.featured-slide p{font-size:11px}.season-control{font-size:9px}}
+
+.weekly-option{display:flex!important;grid-template-columns:auto 1fr!important;align-items:center;gap:9px!important;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#14251a}.weekly-option input{width:16px!important;min-width:16px!important;accent-color:var(--green)}
