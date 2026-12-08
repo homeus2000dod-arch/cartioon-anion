@@ -44,7 +44,7 @@
 </select>
 </label>
 
-<label class="season-control" title="زينة الموقع"><span>الموسم</span><select id="seasonSelect" aria-label="زينة الموقع"><option value="auto">تلقائي</option><option value="ramadan">رمضان</option><option value="eid">العيد</option><option value="normal">عادي</option></select></label>
+
 <button id="adminToggle" class="outline">＋ إضافة</button>
 </div>
 </header>
@@ -143,6 +143,9 @@
 <form id="addForm">
 <button type="button" id="adminClose" class="dialog-close" aria-label="إغلاق">×</button>
 <h2>إضافة محتوى إلى المكتبة</h2>
+<label class="season-admin-control">زينة الموقع الموسمية
+<select id="seasonSelect" aria-label="اختيار زينة الموقع"><option value="auto">تلقائي</option><option value="ramadan">رمضان</option><option value="eid">العيد</option><option value="normal">عادي</option></select>
+<small>يغيّر مظهر الزينة الموسمية على الموقع من إعدادات المالك.</small></label>
 
 <label>الاسم
 <input id="newTitle" required maxlength="90">
