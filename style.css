@@ -97,3 +97,28 @@
 @media(prefers-reduced-motion:reduce){.brand img{animation:none}}
 @media(max-width:760px){.brand img{width:102px;max-height:64px}}
 @media(max-width:460px){.brand img{width:86px;max-height:56px}}
+
+
+/* Neon-green scrollbars and subtle scientific atomic background */
+:root{scrollbar-color:#8cff38 #09140d;scrollbar-width:thin}
+*{scrollbar-color:#8cff38 #09140d;scrollbar-width:thin}
+*::-webkit-scrollbar{width:11px;height:11px}
+*::-webkit-scrollbar-track{background:#09140d;border-left:1px solid #18351d}
+*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c2ff79 0%,#8cff38 45%,#43b900 100%);border:2px solid #09140d;border-radius:999px;box-shadow:inset 0 0 5px #efffd0,0 0 9px #8cff3870}
+*::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#e0ffb8,#9cff42 55%,#55df00);box-shadow:0 0 13px #8cff38b0}
+*::-webkit-scrollbar-corner{background:#09140d}
+html{scrollbar-color:#8cff38 #09140d}
+body{position:relative;isolation:isolate}
+.atomic-backdrop{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;contain:strict;opacity:.42}
+.atomic-backdrop:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,transparent 25%,#07100b55 100%)}
+.atom{position:absolute;display:block;width:clamp(150px,20vw,270px);aspect-ratio:1;border-radius:50%;filter:drop-shadow(0 0 15px #8cff3820);animation:atom-drift 24s ease-in-out infinite}
+.atom-one{top:13%;left:7%}.atom-two{top:53%;right:8%;width:clamp(120px,16vw,220px);animation-delay:-8s;animation-duration:29s}.atom-three{top:76%;left:38%;width:clamp(95px,13vw,175px);animation-delay:-15s;animation-duration:33s}
+.atom-nucleus{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px;border-radius:50%;background:#c7ff8c;box-shadow:0 0 9px 3px #8cff38,0 0 25px 7px #8cff3855}
+.atom-orbit{position:absolute;left:50%;top:50%;width:100%;height:38%;border:1px solid #8cff3875;border-radius:50%;box-shadow:0 0 9px #8cff3817;transform:translate(-50%,-50%) rotate(0deg)}
+.orbit-a{animation:orbit-spin 13s linear infinite}
+.orbit-b{animation:orbit-spin 17s linear infinite reverse;transform:translate(-50%,-50%) rotate(60deg)}
+.orbit-c{animation:orbit-spin 21s linear infinite;transform:translate(-50%,-50%) rotate(120deg);border-color:#baff6680}
+.atom-orbit:after{content:"";position:absolute;left:50%;top:0;width:6px;height:6px;border-radius:50%;background:#baff66;box-shadow:0 0 8px 2px #8cff38;transform:translate(-50%,-50%)}
+@keyframes orbit-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes atom-drift{0%,100%{translate:0 0}50%{translate:0 -17px}}
+@media(prefers-reduced-motion:reduce){.atom,.atom-orbit{animation:none!important}}
