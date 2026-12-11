@@ -255,6 +255,8 @@ body.entry-locked{overflow:hidden}
 
 
 /* CARTIOON cosmic particle universe */
-#cosmicCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.72;mix-blend-mode:screen}
-/* Keep existing page layout and stacking untouched; the canvas sits behind normal content. */
+body{isolation:isolate}
+#cosmicCanvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;opacity:.72;mix-blend-mode:screen}
+/* Cosmic canvas is isolated behind content without changing page element layout. */
 @media(max-width:600px){#cosmicCanvas{opacity:.48}}
+@media(prefers-reduced-motion:reduce){#cosmicCanvas{display:none}}
