@@ -151,3 +151,33 @@ initializeEntryGate();
 $('#liveClose')?.addEventListener('click',()=>$('#liveDialog')?.close());
 const themeSelect=$('#themeSelect');const THEME_PALETTES={'#8cff38':['#8cff38','#07100b','#101d15','#14251a','#294331'],'#39d5ff':['#39d5ff','#071018','#101b25','#142532','#294554'],'#c58cff':['#c58cff','#10091a','#1b1225','#251832','#49345f'],'#ff6384':['#ff6384','#18090e','#251018','#321621','#633344'],'#ffb347':['#ffb347','#171006','#24190d','#302111','#5b4325']};function applyTheme(accent){let t=THEME_PALETTES[accent]||THEME_PALETTES['#8cff38'];['--green','--bg','--panel','--panel2','--line'].forEach((k,i)=>document.documentElement.style.setProperty(k,t[i]));document.querySelector('meta[name=theme-color]')?.setAttribute('content',t[1]);themeSelect.value=accent}const savedTheme=localStorage.getItem('cartioonTheme');applyTheme(savedTheme||'#8cff38');themeSelect.onchange=()=>{applyTheme(themeSelect.value);save('cartioonTheme',themeSelect.value);notify('تم تغيير ألوان الموقع وحفظ اختيارك 🎨')};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredInstallPrompt=e});$('#siteInstallClose')?.addEventListener('click',()=>$('#siteInstallDialog').close());$('#installSiteNow')?.addEventListener('click',async()=>{if(deferredInstallPrompt){deferredInstallPrompt.prompt();await deferredInstallPrompt.userChoice;deferredInstallPrompt=null;$('#siteInstallDialog').close()}else notify('افتح قائمة المتصفح واختر تثبيت التطبيق أو إضافة إلى الشاشة الرئيسية. على iPhone استخدم مشاركة ثم إضافة إلى الشاشة الرئيسية.')});if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))navigator.serviceWorker.register('./sw.js').catch(()=>{});document.addEventListener('click',e=>{let clear=e.target.closest('[data-clear-history]');if(clear){delete history[clear.dataset.clearHistory];save('cartioonHistory',history);home();notify('أُزيل العمل من متابعة المشاهدة')}let hide=e.target.closest('[data-hide-recent]');if(hide){e.preventDefault();$('.recent-section')?.remove()}});if(profile?.nickname)$('#loginOpen').textContent='👤 '+profile.nickname;route();
+
+
+/* CARTIOON cosmic particle universe */
+(function initCosmicParticles(){
+ if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+ if(document.getElementById('cosmicCanvas'))return;
+ const canvas=document.createElement('canvas');canvas.id='cosmicCanvas';canvas.setAttribute('aria-hidden','true');
+ document.body.prepend(canvas);
+ const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ let width=0,height=0,particles=[],raf=0,last=0,pointer={x:-9999,y:-9999};
+ const isLowPower=()=>window.innerWidth<600||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4;
+ const makeParticle=()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.23,vy:(Math.random()-.5)*.23,r:.7+Math.random()*1.8,phase:Math.random()*Math.PI*2,depth:.45+Math.random()*.8});
+ function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.6);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(isLowPower()?42:92,Math.max(28,Math.round(width*height/(isLowPower()?24000:14500))));particles=Array.from({length:count},makeParticle)}
+ function draw(time){raf=0;if(document.hidden)return;const dt=Math.min(2,(time-last||16.7)/16.7);last=time;ctx.clearRect(0,0,width,height);
+  const maxDist=isLowPower()?105:142;
+  for(let i=0;i<particles.length;i++){const p=particles[i];p.phase+=.008*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
+   const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
+   if(dist<125&&dist>0){const force=(1-dist/125)*.012*dt;p.vx+=(dx/dist)*force;p.vy+=(dy/dist)*force}
+   p.vx*=.999;p.vy*=.999;
+   if(p.x<-8)p.x=width+8;if(p.x>width+8)p.x=-8;if(p.y<-8)p.y=height+8;if(p.y>height+8)p.y=-8;
+   const pulse=.65+.35*Math.sin(p.phase);ctx.beginPath();ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);ctx.fillStyle='rgba(151,255,91,'+(.42*p.depth)+')';ctx.shadowBlur=8;ctx.shadowColor='rgba(105,255,64,.65)';ctx.fill();ctx.shadowBlur=0;
+   for(let j=i+1;j<particles.length;j++){const q=particles[j],ddx=p.x-q.x,ddy=p.y-q.y,d2=ddx*ddx+ddy*ddy;if(d2<maxDist*maxDist){const d=Math.sqrt(d2);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(105,235,119,'+((1-d/maxDist)*.16*Math.min(p.depth,q.depth))+')';ctx.lineWidth=.7;ctx.stroke()}}
+  }
+  raf=requestAnimationFrame(draw)
+ }
+ function start(){if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}}
+ function stop(){if(raf){cancelAnimationFrame(raf);raf=0}}
+ window.addEventListener('resize',resize,{passive:true});window.addEventListener('pointermove',e=>{pointer.x=e.clientX;pointer.y=e.clientY},{passive:true});window.addEventListener('pointerleave',()=>{pointer.x=-9999;pointer.y=-9999},{passive:true});document.addEventListener('visibilitychange',()=>document.hidden?stop():start());
+ resize();start();
+})();
