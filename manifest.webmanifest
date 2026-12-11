@@ -9,9 +9,9 @@
   "theme_color": "#07100b",
   "icons": [
     {
-      "src": "favicon.png",
-      "sizes": "64x64",
-      "type": "image/png",
+      "src": "assets/atomic-app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
       "purpose": "any"
     }
   ]
