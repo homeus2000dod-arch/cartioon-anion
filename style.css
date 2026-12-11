@@ -259,3 +259,24 @@ body.entry-locked{overflow:hidden}
 /* Cosmic canvas is isolated behind content without changing page element layout. */
 @media(max-width:600px){#cosmicCanvas{opacity:.48}}
 @media(prefers-reduced-motion:reduce){#cosmicCanvas{display:none}}
+
+
+/* CARTIOON archive bag */
+.archive-season-mark{display:inline-grid;place-items:center;margin-inline-start:8px;font-size:22px;vertical-align:middle;filter:drop-shadow(0 0 9px #8cff3866)}
+.archive-bag-link{white-space:nowrap;text-decoration:none;display:inline-flex;align-items:center}
+.archive-page .archive-title{padding-bottom:18px}
+.archive-season-card{margin:0 max(5vw,18px) 16px;padding:22px;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(220px,300px);gap:18px;align-items:center;border:1px solid #456b3b;border-radius:16px;background:radial-gradient(circle at 10% 15%,#8cff381c,transparent 38%),linear-gradient(120deg,#14291a,#0d1911)}
+.archive-season-icon{font-size:54px;filter:drop-shadow(0 0 16px #8cff3855)}
+.archive-season-copy h2{margin:4px 0;font-size:21px}.archive-season-copy p{margin:4px 0;color:#e2f4dc}.archive-season-copy small,.archive-storage-note{color:var(--muted);font-size:10px}
+.archive-season-controls{display:grid;gap:7px}.archive-season-controls label{font-size:11px;color:var(--muted)}
+.archive-season-controls select,.archive-season-controls input{width:100%;min-width:0;background:#09140d;border:1px solid var(--line);border-radius:9px;color:white;padding:9px;font:12px Cairo}
+.archive-section{padding-top:26px;padding-bottom:24px}.archive-count{font-size:11px;color:var(--green);white-space:nowrap}
+.archive-item small{display:block;text-align:center;color:var(--muted);font-size:10px;padding:7px 2px}
+.archive-log{display:grid;gap:7px;padding:0 max(5vw,18px)}
+.archive-log-row{display:flex;align-items:center;gap:12px;width:100%;text-align:right;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:#101d15;color:var(--white);font:inherit;cursor:pointer}
+.archive-log-row>span:first-child{font-size:22px}.archive-log-row>span:nth-child(2){display:grid;flex:1}.archive-log-row small{color:var(--muted);font-size:10px}.archive-log-row>b{font-size:11px;color:var(--green)}
+.archive-empty{margin:0 max(5vw,18px);border:1px dashed var(--line);border-radius:12px}
+.archive-smart-tip{margin:10px max(5vw,18px) 24px;padding:16px;display:flex;align-items:center;gap:12px;border:1px solid #345438;border-radius:13px;background:#122319}
+.archive-smart-tip>span{font-size:27px}.archive-smart-tip div{flex:1}.archive-smart-tip p{margin:3px 0 0;color:var(--muted);font-size:11px}
+.archive-storage-note{padding:0 max(5vw,18px) 28px}
+@media(max-width:760px){.archive-season-card{grid-template-columns:auto 1fr}.archive-season-controls{grid-column:1/-1}.archive-smart-tip{align-items:flex-start;flex-wrap:wrap}.archive-smart-tip .soft-btn{margin-inline-start:38px}}
