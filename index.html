@@ -21,6 +21,62 @@
   <span class="atom atom-two"><i class="atom-nucleus"></i><i class="atom-orbit orbit-a"></i><i class="atom-orbit orbit-b"></i><i class="atom-orbit orbit-c"></i></span>
   <span class="atom atom-three"><i class="atom-nucleus"></i><i class="atom-orbit orbit-a"></i><i class="atom-orbit orbit-b"></i><i class="atom-orbit orbit-c"></i></span>
 </div>
+<div id="entryExperience" class="entry-experience" aria-live="polite">
+  <section id="entryIntro" class="entry-screen entry-intro">
+    <div class="entry-glass">
+      <span class="entry-kicker">CARTIOON · ANUON / SCIENCE GATE</span>
+      <div class="entry-atom" aria-hidden="true"><i class="entry-core"></i><i class="entry-orbit orbit-x"><b></b></i><i class="entry-orbit orbit-y"><b></b></i><i class="entry-orbit orbit-z"><b></b></i><i class="entry-halo"></i></div>
+      <h1>بوابتك إلى عالمٍ آخر</h1>
+      <p>استعد لاكتشاف عالم CARTIOON-ANUON</p>
+      <button type="button" id="beginAdventure" class="adventure-button">إبدأ المغامرة <span>↗</span></button>
+      <small>تجربة علمية تفاعلية · اضغط للبدء</small>
+    </div>
+  </section>
+  <section id="entryLogin" class="entry-screen entry-login" hidden>
+    <div class="login-art-panel">
+      <div class="science-triangle triangle-one"></div><div class="science-triangle triangle-two"></div><div class="science-triangle triangle-three"></div>
+      <span class="art-orbit art-orbit-one"></span><span class="art-orbit art-orbit-two"></span>
+      <div class="login-art-copy"><span>EXPLORE · CONNECT · ENJOY</span><h2>عالمٌ يجمعنا</h2><p>اكتشف، شاهد، العب، وشارك أصدقاءك لحظات المتعة.</p></div>
+      <svg class="friends-art" viewBox="0 0 620 420" role="img" aria-label="شابان يتحدثان ويشاهدان الموقع على هاتفيهما">
+        <defs><linearGradient id="friendGlow" x1="0" x2="1" y1="0" y2="1"><stop stop-color="#baff70"/><stop offset="1" stop-color="#28d9c2"/></linearGradient></defs>
+        <circle cx="300" cy="205" r="150" fill="#8cff38" opacity=".06"/><circle cx="300" cy="205" r="112" fill="none" stroke="#8cff38" opacity=".25" stroke-dasharray="4 10"/>
+        <path d="M95 360 Q95 270 165 255 Q230 265 235 360Z" fill="#173b29" stroke="#8cff38" stroke-opacity=".7" stroke-width="3"/>
+        <circle cx="165" cy="190" r="43" fill="#c98f68"/><path d="M124 184 Q130 125 180 142 Q211 150 208 184 Q179 161 151 174Z" fill="#17241d"/>
+        <path d="M385 360 Q390 260 465 250 Q535 260 540 360Z" fill="#153849" stroke="#39d5ff" stroke-opacity=".8" stroke-width="3"/>
+        <circle cx="463" cy="185" r="43" fill="#b97f5c"/><path d="M421 181 Q425 125 475 139 Q505 147 506 183 Q475 160 449 172Z" fill="#17241d"/>
+        <path d="M210 270 Q250 245 285 272 L300 360 L230 360Z" fill="#1c5135"/><path d="M345 270 Q380 244 415 273 L430 360 L360 360Z" fill="#17465a"/>
+        <rect x="205" y="220" width="43" height="70" rx="8" fill="#09150e" stroke="url(#friendGlow)" stroke-width="3" transform="rotate(-10 205 220)"/><rect x="375" y="216" width="43" height="70" rx="8" fill="#09150e" stroke="#39d5ff" stroke-width="3" transform="rotate(10 375 216)"/>
+        <rect x="212" y="228" width="29" height="52" rx="3" fill="#8cff38" opacity=".18"/><rect x="382" y="224" width="29" height="52" rx="3" fill="#39d5ff" opacity=".18"/>
+        <path d="M235 145 Q255 110 292 132" fill="none" stroke="#8cff38" stroke-width="2" stroke-dasharray="4 6"/><path d="M330 120 Q365 95 390 130" fill="none" stroke="#39d5ff" stroke-width="2" stroke-dasharray="4 6"/>
+        <path d="M260 105 l12 -24 12 24Z M340 75 l14 -27 14 27Z M520 130 l11 -22 11 22Z" fill="none" stroke="#8cff38" stroke-width="2" opacity=".8"/>
+        <rect x="255" y="58" width="94" height="42" rx="16" fill="#102419" stroke="#8cff38" stroke-opacity=".8"/><circle cx="281" cy="79" r="4" fill="#8cff38"/><circle cx="302" cy="79" r="4" fill="#8cff38"/><circle cx="323" cy="79" r="4" fill="#8cff38"/>
+      </svg>
+      <div class="art-data-chip">◉ LIVE COMMUNITY <b>ONLINE</b></div>
+    </div>
+    <div class="entry-login-panel">
+      <button type="button" id="entryBack" class="entry-back">→ العودة إلى الذرات</button>
+      <span class="entry-kicker">YOUR UNIVERSE STARTS HERE</span>
+      <h2>مرحباً بك في عالمك</h2><p class="entry-subtitle">اختر الطريقة التي تناسبك للانضمام.</p>
+      <button type="button" class="auth-provider google-provider" data-entry-provider="google"><b>G</b> المتابعة عبر Google</button>
+      <button type="button" class="auth-provider apple-provider" data-entry-provider="apple"><b>●</b> المتابعة عبر Apple</button>
+      <div class="entry-divider"><span>أو باستخدام رقم الهاتف</span></div>
+      <form id="entryPhoneForm" class="entry-phone-form">
+        <label for="entryPhone">رقم الهاتف مع مفتاح الدولة</label>
+        <input id="entryPhone" type="tel" autocomplete="tel" placeholder="+20 1xxxxxxxxx" required>
+        <button type="submit" class="adventure-button phone-submit">إرسال رمز التحقق</button>
+      </form>
+      <form id="entryOtpForm" class="entry-phone-form" hidden>
+        <label for="entryOtp">رمز التحقق الذي وصلك</label>
+        <input id="entryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز" required>
+        <button type="submit" class="adventure-button phone-submit">تأكيد الرمز</button>
+      </form>
+      <button type="button" id="entryGuest" class="guest-entry">المتابعة كزائر</button>
+      <p class="entry-security-note">تسجيل الدخول الآمن يحفظ جلستك؛ المتابعة كزائر لا تحفظ تسجيل دخول دائم.</p>
+    </div>
+  </section>
+  <div id="entryAtomTransition" class="entry-atom-transition" aria-hidden="true"><div class="entry-atom transition-atom"><i class="entry-core"></i><i class="entry-orbit orbit-x"><b></b></i><i class="entry-orbit orbit-y"><b></b></i><i class="entry-orbit orbit-z"><b></b></i><i class="entry-halo"></i></div></div>
+  <div class="entry-flash" aria-hidden="true"></div>
+</div>
 <header class="topbar">
 <a class="brand" href="#home" aria-label="CARTIOON-ANUON الرئيسية">
 <img src="assets/cartioon-anion-logo-animated.webp" alt="شعار CARTIOON و ANUON بالتاجين الذهبيين" width="120" height="80" fetchpriority="high" decoding="async" draggable="false">
@@ -70,46 +126,7 @@
 <div id="commandResults" class="command-results"></div>
 <small>اختصار لوحة المفاتيح: Ctrl + K</small>
 </dialog>
-<dialog id="loginDialog" class="login-dialog">
-<button type="button" id="loginClose" class="dialog-close" aria-label="إغلاق">×</button>
 
-<section id="loginStep">
-<span class="eyebrow">CARTOON ACCOUNT</span>
-<h2>أهلاً بك في عالمك ✨</h2>
-<p class="login-sub">سجّل الدخول أو تابع كزائر.</p>
-<form id="loginForm" class="login-form">
-<input id="accountName" autocomplete="username" placeholder="البريد الإلكتروني أو اسم الحساب" aria-label="الحساب">
-<input id="accountPassword" type="password" autocomplete="current-password" placeholder="كلمة المرور" aria-label="كلمة المرور">
-<button class="primary" type="submit">تسجيل الدخول</button>
-</form>
-
-<div class="login-or">أو تابع باستخدام</div>
-<div class="provider-row">
-<button type="button" data-provider="Google">Google</button>
-<button type="button" data-provider="Apple">Apple</button>
-</div>
-
-<button type="button" class="soft-btn phone-login" id="phoneLoginOpen">📱 أدخل رقمك</button>
-<form id="phoneForm" class="login-form" hidden>
-<input id="phoneNumber" type="tel" autocomplete="tel" placeholder="رقم الهاتف مع مفتاح الدولة">
-<button class="primary" type="submit">متابعة برقم الهاتف</button>
-<small class="login-footnote">إرسال رمز التحقق يحتاج ربط خدمة رسائل ومصادقة.</small>
-</form>
-<button type="button" id="guestContinue" class="guest-link">المتابعة كزائر</button>
-<p class="login-footnote">واجهة تسجيل الدخول جاهزة للتصميم التجريبي؛ ربط الحسابات الحقيقي يحتاج خدمة مصادقة آمنة.</p>
-</section>
-<section id="nicknameStep" hidden>
-<span class="eyebrow">وضع الخصوصية 🤫</span>
-<h2>اسمك المستعار</h2>
-<p class="nickname-message">أنت لا تريد أن يعرف أحد أنك تشاهد الأنمي والكرتون 🧐 إذاً لتبقي هذا الأمر سراً اكتب اسماً مستعاراً، مثلاً: أوتاكو أنمي وكرتون، أو اختر اسماً من اختراعك فليبقى هذا سراً بيننا 🤫</p>
-<form id="nicknameForm" class="login-form">
-<input id="nicknameInput" maxlength="28" required placeholder="اكتب اسمك المستعار هنا…">
-<button class="primary" type="submit">حفظ الاسم والمتابعة</button>
-</form>
-
-<button type="button" id="nicknameSkip" class="guest-link">تخطي الآن</button>
-</section>
-</dialog>
 <dialog id="liveDialog" class="command-dialog">
 <form method="dialog">
 <button class="dialog-close" aria-label="إغلاق">×</button>
@@ -200,6 +217,8 @@
 </form>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="supabase-config.js" defer></script>
 <script src="app.js" defer></script>
 </body>
 </html>
