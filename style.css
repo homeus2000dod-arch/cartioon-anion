@@ -97,3 +97,57 @@
 @media(prefers-reduced-motion:reduce){.brand img{animation:none}}
 @media(max-width:760px){.brand img{width:102px;max-height:64px}}
 @media(max-width:460px){.brand img{width:86px;max-height:56px}}
+
+/* CARTIOON factory design pass: seasonal identity, featured slider, weekly labels */
+.brand{display:flex;align-items:center;gap:7px}.brand img{width:112px;height:auto;object-fit:contain}.season-mark{color:#ffd66b;font-size:23px;text-shadow:0 0 15px #ffc84d88;animation:seasonTwinkle 2.8s ease-in-out infinite}
+@keyframes seasonTwinkle{50%{opacity:.45;transform:rotate(35deg) scale(.86)}}
+.season-control{display:flex;align-items:center;gap:5px;border:1px solid #45634a;background:#122319;color:#dff4dc;border-radius:10px;padding:5px 7px;font-size:10px}.season-control select{max-width:75px;background:transparent;border:0;color:var(--green);font:700 10px Cairo;outline:none}.season-control option{background:#101d15;color:#fff}
+body[data-season="ramadan"] .season-mark:after{content:"☾";margin-inline-start:4px;color:#f5d77b}
+body[data-season="eid"] .season-mark:after{content:"✧";margin-inline-start:4px;color:#f5d77b}
+.featured-slider{position:relative;margin:22px max(4vw,16px) 0;min-height:260px;border:1px solid #45613b;border-radius:20px;overflow:hidden;background:linear-gradient(115deg,#203d27,#0b170f 65%);box-shadow:0 20px 55px #0005}
+.featured-slide{display:none;min-height:260px;padding:clamp(24px,5vw,48px);align-items:center;justify-content:space-between;gap:20px;isolation:isolate;position:relative}
+.featured-slide.active{display:flex;animation:slideFade .45s ease}
+.featured-slide:before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 18% 45%,var(--slide-glow,#82c64c55),transparent 34%),linear-gradient(100deg,transparent,#07100b 80%)}
+.featured-slide-copy{max-width:600px}.featured-slide .eyebrow{letter-spacing:1px}.featured-slide h2{font-size:clamp(25px,4vw,42px);margin:9px 0;line-height:1.35}.featured-slide p{color:#c0d0c0;line-height:1.9;font-size:13px;max-width:540px}.featured-art{font-size:clamp(65px,10vw,118px);filter:drop-shadow(0 12px 22px #0009);padding:0 4vw}.featured-controls{position:absolute;bottom:17px;inset-inline-start:20px;display:flex;align-items:center;gap:8px;z-index:3}.featured-controls button{width:34px;height:34px;border-radius:50%;border:1px solid #78966b;background:#102016;color:#fff;cursor:pointer}.featured-dots{display:flex;gap:5px}.featured-dots button{width:7px;height:7px;padding:0;border:0;background:#ffffff55}.featured-dots button.active{width:20px;border-radius:8px;background:var(--green)}
+@keyframes slideFade{from{opacity:.35;transform:translateX(12px)}to{opacity:1;transform:none}}
+.poster-card{isolation:isolate}.weekly-badge{position:absolute;z-index:4;top:9px;right:8px;background:#e7c76b;color:#241b08;border:1px solid #fff2bd;border-radius:20px;padding:4px 8px;font:800 9px Cairo;box-shadow:0 3px 12px #0007}
+.recent-grid{display:flex;overflow-x:auto;gap:12px;scroll-snap-type:x mandatory;padding-bottom:12px}.recent-grid .poster-card{flex:0 0 clamp(125px,16vw,180px);scroll-snap-align:start}
+@media(max-width:760px){.featured-slider{margin-top:12px;min-height:230px}.featured-slide{min-height:230px;padding:24px 18px}.featured-art{font-size:65px;padding:0}.featured-slide p{font-size:11px}.season-control{font-size:9px}}
+
+.weekly-option{display:flex!important;grid-template-columns:auto 1fr!important;align-items:center;gap:9px!important;padding:8px 10px;border:1px solid var(--line);border-radius:9px;background:#14251a}.weekly-option input{width:16px!important;min-width:16px!important;accent-color:var(--green)}
+
+/* Category pages: a consistent editorial layout across all libraries */
+.category-heading{position:relative;display:flex;align-items:center;gap:22px;margin:8px max(5vw,18px) 22px;padding:clamp(22px,4vw,38px);min-height:175px;overflow:hidden;border:1px solid #34563a;border-radius:18px;background:radial-gradient(circle at 12% 50%,var(--category-glow,#4d873b55),transparent 34%),linear-gradient(115deg,#172c1d,#0b160f 78%);box-shadow:0 16px 40px #0004}
+.category-heading:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff12;border-radius:50%;inset-inline-start:-80px;top:-90px;box-shadow:0 0 0 24px #ffffff06,0 0 0 50px #ffffff04;pointer-events:none}
+.category-heading-icon{width:94px;height:94px;flex:none;display:grid;place-items:center;border-radius:24px;border:1px solid #ffffff25;background:#ffffff0a;font-size:48px;box-shadow:inset 0 0 30px #ffffff08,0 8px 25px #0004}
+.category-heading h1{font-size:clamp(28px,4vw,43px);margin:2px 0 4px}.category-heading p{color:#b7c8b9;font-size:12px;line-height:1.9;margin:0}.category-stats{display:flex;gap:8px;flex-wrap:wrap;margin-top:13px}.category-stats span{font-size:10px;color:#e3f3e1;background:#ffffff0c;border:1px solid #ffffff1b;border-radius:30px;padding:4px 10px}
+.category-anime{--category-glow:#a36b2d66}.category-cartoon{--category-glow:#3e9b8766}.category-movie{--category-glow:#8261b366}.category-series{--category-glow:#4387b866}
+.category-toolbar{display:flex;gap:9px;align-items:center;flex-wrap:wrap;padding:0 max(5vw,18px) 13px}
+.category-search{flex:1;min-width:min(100%,230px);display:flex;align-items:center;gap:9px;padding:0 12px;border:1px solid var(--line);border-radius:11px;background:#0e1b13;color:var(--green)}
+.category-search>span{font-size:22px}.category-search input{width:100%;min-width:0;border:0;outline:0;background:transparent;color:#fff;padding:11px 0;font:12px Cairo}
+.category-toolbar select{background:#0e1b13;border:1px solid var(--line);color:#eaffdf;border-radius:10px;padding:10px 12px;font:12px Cairo}
+.category-results-head{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:0 max(5vw,18px) 12px;color:#aebfae;font-size:10px}.category-results-head strong{color:var(--green);font-size:12px}
+.category-poster-grid{padding-top:0}.category-poster-grid .poster-card{box-shadow:0 6px 18px #0002}.category-poster-grid .poster-card:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.category-empty{margin:0 max(5vw,18px) 50px;padding:45px 20px;border:1px dashed #45634a;border-radius:16px;text-align:center;background:#101d1555}.category-empty>span{display:block;font-size:35px;color:var(--green)}.category-empty strong{display:block;font-size:17px}.category-empty p{font-size:11px;color:var(--muted)}
+@media(max-width:650px){.category-heading{gap:13px;min-height:145px;padding:19px 15px}.category-heading-icon{width:65px;height:65px;border-radius:17px;font-size:34px}.category-heading p{font-size:10px}.category-toolbar{gap:7px}.category-search{flex-basis:100%}.category-toolbar select{flex:1;min-width:0}.category-toolbar .soft-btn{flex:1}.category-results-head{font-size:9px}}
+
+/* Work detail pages and watch experience */
+.detail-hero{position:relative;isolation:isolate;margin:10px max(5vw,18px) 24px;padding:clamp(20px,4vw,34px);border:1px solid #34563a;border-radius:19px;overflow:hidden;background:radial-gradient(ellipse at 12% 40%,#5d8c3e45,transparent 45%),linear-gradient(115deg,#17291b,#09130d 82%);box-shadow:0 16px 40px #0004}
+.detail-hero:after{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,transparent,#07100b55);pointer-events:none}
+.detail-hero .detail-cover{width:clamp(125px,18vw,190px);border-radius:14px;box-shadow:0 15px 32px #0008;border-color:#77956b66}
+.detail-hero .detail-info{max-width:760px}.detail-hero .detail-info h1{font-size:clamp(26px,4.2vw,44px);line-height:1.35;margin:8px 0}
+.detail-hero .detail-info p{font-size:13px;line-height:2;color:#c1d0c2}
+.detail-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}.detail-tags span{border:1px solid #ffffff25;background:#ffffff0b;color:#d9e9d8;border-radius:30px;padding:4px 10px;font-size:10px}.detail-tags .detail-weekly{border-color:#b69a50;background:#4a3c1b;color:#ffe49b}
+.watch-section-title{display:flex;justify-content:space-between;align-items:end;gap:12px;padding:0 max(5vw,18px) 12px}.watch-section-title h2{font-size:21px;margin:2px 0}.watch-count{font-size:10px;color:#d5e7d0;border:1px solid var(--line);background:#122017;border-radius:30px;padding:5px 11px}
+.watch-layout{padding-bottom:28px}.episode-panel,.player-panel{border-radius:15px;background:linear-gradient(145deg,#122017,#0b150e);box-shadow:0 12px 30px #0003}
+.episode-panel{border-color:#35523a}.episode-panel h3{display:flex;align-items:center;gap:8px}.episode-panel h3:before{content:"☷";color:var(--green);font-size:17px}
+.episode-list{gap:7px}.episode-item{padding:9px 11px;border-radius:9px;transition:background .18s,border-color .18s,transform .18s}.episode-item:hover{transform:translateX(-2px)}
+.player-panel{border-color:#35523a}.player-screen{border-radius:12px;border-color:#39553b;background:radial-gradient(circle at 50% 40%,#1b3520,#030704 76%)}.player-meta{padding:12px 3px 2px}.player-meta strong{font-size:12px}
+.episode-download{margin-top:13px}.download-episode-btn{border:1px solid #466b3d;background:#172b1b;color:#dff6d7;border-radius:9px;padding:9px 13px;font:700 11px Cairo;cursor:pointer}
+@media(max-width:760px){.detail-hero{margin:8px 14px 20px;padding:16px}.detail-hero .detail-cover{width:105px}.detail-hero .detail-info h1{font-size:23px}.detail-hero .detail-info p{font-size:11px}.watch-section-title h2{font-size:17px}}
+
+.season-admin-control{display:grid;gap:6px;padding:12px;border:1px solid #45634a;border-radius:10px;background:#122319;color:#dcebd9;font-size:11px}.season-admin-control select{width:100%;background:#0e1b13;border:1px solid var(--line);color:#f5fff2;border-radius:9px;padding:9px;font:12px Cairo}.season-admin-control small{color:var(--muted);font-size:10px}
+
+/* Local owner library manager */
+.local-library-manager{margin-top:20px;padding-top:18px;border-top:1px solid var(--line);display:grid;gap:12px}.library-manager-head{display:flex;align-items:center;justify-content:space-between;gap:12px}.library-manager-head h3{margin:3px 0;font-size:17px}.library-manager-head p{margin:0;color:var(--muted);font-size:11px}.library-manager-item{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;margin:7px 0;border:1px solid var(--line);border-radius:10px;background:#0c1810}.library-manager-item>div:first-child{display:grid;gap:3px;min-width:0}.library-manager-item strong{font-size:12px;overflow-wrap:anywhere}.library-manager-item small{color:var(--muted);font-size:10px}.library-manager-actions{display:flex;gap:6px;flex:none}.danger-btn{border-color:#82404a;color:#ffb5bd}.local-library-manager .note{padding:0;margin:0}
+@media(max-width:460px){.library-manager-head{align-items:flex-start;flex-direction:column}.library-manager-item{align-items:flex-start;flex-direction:column}.library-manager-actions{width:100%}.library-manager-actions button{flex:1}}

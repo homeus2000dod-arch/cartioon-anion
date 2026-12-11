@@ -19,6 +19,7 @@
 <header class="topbar">
 <a class="brand" href="#home" aria-label="CARTIOON-ANUON الرئيسية">
 <img src="assets/cartioon-anion-logo-animated.webp" alt="شعار CARTIOON و ANUON بالتاجين الذهبيين" width="120" height="80" fetchpriority="high" decoding="async" draggable="false">
+<span class="season-mark" aria-hidden="true">✦</span>
 </a>
 <nav class="main-nav">
 <a href="#home" data-nav="home">الرئيسية</a>
@@ -42,6 +43,7 @@
 <option value="#ffb347">برتقالي</option>
 </select>
 </label>
+
 
 <button id="adminToggle" class="outline">＋ إضافة</button>
 </div>
@@ -141,16 +143,21 @@
 <form id="addForm">
 <button type="button" id="adminClose" class="dialog-close" aria-label="إغلاق">×</button>
 <h2>إضافة محتوى إلى المكتبة</h2>
+<label class="season-admin-control">زينة الموقع الموسمية
+<select id="seasonSelect" aria-label="اختيار زينة الموقع"><option value="auto">تلقائي</option><option value="ramadan">رمضان</option><option value="eid">العيد</option><option value="normal">عادي</option></select>
+<small>يغيّر مظهر الزينة الموسمية على الموقع من إعدادات المالك.</small></label>
 
 <label>الاسم
 <input id="newTitle" required maxlength="90">
 </label>
+<label class="weekly-option"><input id="newWeekly" type="checkbox"> حلقات أسبوعية (إظهار الشارة على الغلاف)</label>
 <label>القسم
 <select id="newType">
 <option value="anime">أنمي</option>
 <option value="cartoon">كرتون</option>
 <option value="movie">أفلام</option>
 <option value="series">مسلسلات</option>
+<option value="game">ألعاب</option>
 </select>
 </label>
 
@@ -195,6 +202,8 @@
 </form>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
 <script src="app.js" defer></script>
 </body>
 </html>
