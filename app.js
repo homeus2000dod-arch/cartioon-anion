@@ -158,20 +158,21 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
  if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
  if(document.getElementById('cosmicCanvas'))return;
  const canvas=document.createElement('canvas');canvas.id='cosmicCanvas';canvas.setAttribute('aria-hidden','true');
- document.body.prepend(canvas);
  const ctx=canvas.getContext('2d',{alpha:true});if(!ctx)return;
+ document.body.prepend(canvas);
  let width=0,height=0,particles=[],raf=0,last=0,pointer={x:-9999,y:-9999};
  const isLowPower=()=>window.innerWidth<600||navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=4;
  const makeParticle=()=>({x:Math.random()*width,y:Math.random()*height,vx:(Math.random()-.5)*.23,vy:(Math.random()-.5)*.23,r:.7+Math.random()*1.8,phase:Math.random()*Math.PI*2,depth:.45+Math.random()*.8});
  function resize(){const dpr=Math.min(window.devicePixelRatio||1,1.6);width=window.innerWidth;height=window.innerHeight;canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);canvas.style.width=width+'px';canvas.style.height=height+'px';ctx.setTransform(dpr,0,0,dpr,0,0);const count=Math.min(isLowPower()?42:92,Math.max(28,Math.round(width*height/(isLowPower()?24000:14500))));particles=Array.from({length:count},makeParticle)}
  function draw(time){raf=0;if(document.hidden)return;const dt=Math.min(2,(time-last||16.7)/16.7);last=time;ctx.clearRect(0,0,width,height);
+  const glow=ctx.createRadialGradient(width*.78,height*.18,0,width*.78,height*.18,Math.max(width,height)*.72);glow.addColorStop(0,'rgba(55,150,67,.075)');glow.addColorStop(.55,'rgba(24,90,43,.025)');glow.addColorStop(1,'rgba(0,0,0,0)');ctx.fillStyle=glow;ctx.fillRect(0,0,width,height);
   const maxDist=isLowPower()?105:142;
   for(let i=0;i<particles.length;i++){const p=particles[i];p.phase+=.008*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;
    const dx=p.x-pointer.x,dy=p.y-pointer.y,dist=Math.hypot(dx,dy);
    if(dist<125&&dist>0){const force=(1-dist/125)*.012*dt;p.vx+=(dx/dist)*force;p.vy+=(dy/dist)*force}
    p.vx*=.999;p.vy*=.999;
    if(p.x<-8)p.x=width+8;if(p.x>width+8)p.x=-8;if(p.y<-8)p.y=height+8;if(p.y>height+8)p.y=-8;
-   const pulse=.65+.35*Math.sin(p.phase);ctx.beginPath();ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);ctx.fillStyle='rgba(151,255,91,'+(.42*p.depth)+')';ctx.shadowBlur=8;ctx.shadowColor='rgba(105,255,64,.65)';ctx.fill();ctx.shadowBlur=0;
+   const pulse=.65+.35*Math.sin(p.phase);ctx.beginPath();ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);ctx.fillStyle='rgba(151,255,91,'+(.42*p.depth)+')';ctx.shadowBlur=isLowPower()?4:9;ctx.shadowColor='rgba(105,255,64,.58)';ctx.fill();ctx.shadowBlur=0;
    for(let j=i+1;j<particles.length;j++){const q=particles[j],ddx=p.x-q.x,ddy=p.y-q.y,d2=ddx*ddx+ddy*ddy;if(d2<maxDist*maxDist){const d=Math.sqrt(d2);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(105,235,119,'+((1-d/maxDist)*.16*Math.min(p.depth,q.depth))+')';ctx.lineWidth=.7;ctx.stroke()}}
   }
   raf=requestAnimationFrame(draw)
