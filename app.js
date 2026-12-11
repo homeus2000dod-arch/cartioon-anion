@@ -28,7 +28,7 @@ let comments=[];try{comments=JSON.parse(localStorage.getItem('cartioonComments')
 function commentPanel(target,title='تعليقات الزوار'){let list=comments.filter(c=>c.target===target).sort((a,b)=>a.time-b.time);return `<section class="comments-panel" data-comments="${esc(target)}"><div class="comments-head"><div><span class="eyebrow">COMMUNITY</span><h2>${title}</h2><p>شارك رأيك باحترام، ولا تكتب معلوماتك الشخصية.</p></div><span class="comment-count">${list.length} تعليق</span></div><div class="comment-list">${list.map(c=>`<article class="comment-item"><div class="comment-meta"><strong>${esc(c.name)}</strong><time>${new Date(c.time).toLocaleString('ar-EG',{dateStyle:'medium',timeStyle:'short'})}</time></div><p>${esc(c.text)}</p><button class="report-comment" data-report-comment="${esc(c.id)}">إبلاغ</button></article>`).join('')||'<p class="empty comment-empty">لا توجد تعليقات بعد. كن أول من يشارك رأيه!</p>'}</div><form class="comment-form" data-comment-form="${esc(target)}"><textarea name="comment" maxlength="500" required placeholder="اكتب تعليقك هنا…"></textarea><div class="comment-form-foot"><small>سيظهر باسم ${esc(profile?.nickname||'زائر')} · يُحفظ التعليق على هذا الجهاز حالياً</small><button class="primary" type="submit">نشر التعليق</button></div></form></section>`}
 function bindComments(root=app){root.querySelectorAll('[data-comment-form]').forEach(form=>form.onsubmit=e=>{e.preventDefault();let text=form.elements.comment.value.trim();if(!text)return;comments.push({id:'c-'+Date.now()+'-'+Math.random().toString(36).slice(2,7),target:form.dataset.commentForm,name:profile?.nickname||'زائر',text,time:Date.now(),reported:false});save('cartioonComments',comments);let target=form.dataset.commentForm;let panel=form.closest('.comments-panel');let title=panel.querySelector('h2')?.textContent||'تعليقات الزوار';panel.outerHTML=commentPanel(target,title);bindComments(root);notify('تم نشر تعليقك على هذا الجهاز')});root.querySelectorAll('[data-report-comment]').forEach(btn=>btn.onclick=()=>{let c=comments.find(x=>x.id===btn.dataset.reportComment);if(c){c.reported=true;save('cartioonComments',comments);btn.textContent='تم الإبلاغ';btn.disabled=true;notify('شكراً، تم تسجيل البلاغ محلياً')}})}const app=$('#app');
 const seasonSelect=$('#seasonSelect');if(seasonSelect){seasonSelect.value=localStorage.getItem('cartioonSeason')||'auto';document.body.dataset.season=seasonSelect.value;seasonSelect.addEventListener('change',()=>{document.body.dataset.season=seasonSelect.value;localStorage.setItem('cartioonSeason',seasonSelect.value);notify('تم تغيير زينة الموقع على هذا الجهاز')})}let custom=[];try{custom=JSON.parse(localStorage.getItem('cartioonTitles')||'[]')}catch{};let favorites=new Set(JSON.parse(localStorage.getItem('cartioonFavorites')||'[]'));let history=JSON.parse(localStorage.getItem('cartioonHistory')||'{}');let currentEpisode=1;let toastTimer;let activeGameCategory='all';let activeGamePlatform='all';let loginMode='guest';let profile=JSON.parse(localStorage.getItem('cartioonProfile')||'null');let appDownloadUrl=localStorage.getItem('cartioonAppDownloadUrl')||'';let deferredInstallPrompt=null;
-const all=()=>[...BASE,...custom];function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{notify('مساحة التخزين ممتلئة في المتصفح')}}
+let sharedItems=[];const all=()=>[...BASE,...custom,...sharedItems];function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{notify('مساحة التخزين ممتلئة في المتصفح')}}
 const MEDIA_DB='cartioon-media-v1';function mediaDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open(MEDIA_DB,1);req.onupgradeneeded=()=>{if(!req.result.objectStoreNames.contains('files'))req.result.createObjectStore('files')};req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}async function storeMedia(key,file){const db=await mediaDB();return new Promise((resolve,reject)=>{const tx=db.transaction('files','readwrite');tx.objectStore('files').put(file,key);tx.oncomplete=()=>{db.close();resolve()};tx.onerror=()=>{db.close();reject(tx.error)}})}async function getMedia(key){const db=await mediaDB();return new Promise((resolve,reject)=>{const tx=db.transaction('files','readonly');const req=tx.objectStore('files').get(key);req.onsuccess=()=>{db.close();resolve(req.result||null)};req.onerror=()=>{db.close();reject(req.error)}})}let activeMediaUrl=null;function mediaMarkup(url){if(!url)return '';let u=safeUrl(url);if(!u)return '';let video=/\.(mp4|webm|ogv|ogg)(\?|#|$)/i.test(u);if(video)return `<video class="uploaded-video" controls playsinline preload="metadata" src="${esc(u)}"></video>`;let embed=u;try{const z=new URL(u);if(z.hostname.includes('youtu.be'))embed='https://www.youtube-nocookie.com/embed/'+z.pathname.slice(1);else if(z.hostname.includes('youtube.com')&&z.searchParams.get('v'))embed='https://www.youtube-nocookie.com/embed/'+z.searchParams.get('v');else if(z.hostname.includes('vimeo.com')&&!z.hostname.includes('player.'))embed='https://player.vimeo.com/video/'+z.pathname.split('/').filter(Boolean).pop()}catch{}return `<iframe class="uploaded-embed" src="${esc(embed)}" title="مشاهدة الفيديو" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`}
 function notify(s){const t=$('#toast');t.textContent=s;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),2100)}function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}function cover(x){let [sym,c1,c2]=COVERS[x.id]||['🎬','#45633b','#101b13'];let img=x.cover&&safeUrl(x.cover)?`<img class="cover-image" src="${esc(x.cover)}" alt="" loading="lazy">`:'';return `<div class="cover" style="--cover1:${c1};--cover2:${c2}">${img}<span class="cover-symbol">${img?'':sym}</span></div>`}function safeUrl(s){try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}}
 function poster(x){return `<button class="poster-card" data-open="${esc(x.id)}" aria-label="فتح ${esc(x.title)}">${cover(x)}${x.weekly?`<span class="weekly-badge">حلقات أسبوعية</span>`:""}<span class="cover-title">${esc(x.title)}</span><span class="card-accessible">${esc(x.title)}</span></button>`}
@@ -175,3 +175,94 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
   });
   $('#adminToggle').addEventListener('click',render);
 })();
+
+
+// Supabase shared library + real administrator authentication (factory branch).
+let supabaseUser=null, isSiteAdmin=false;
+const sb=()=>window.cartioonSupabase||null;
+function mapSharedRow(row){return {id:row.id,title:row.title,type:row.content_type,description:row.description||'',cover:row.cover_url||'',url:row.content_url||'',weekly:!!row.is_weekly,createdAt:row.created_at?new Date(row.created_at).getTime():Date.now(),episodes:1,shared:true,status:row.status};}
+async function loadSharedContent(){
+  const client=sb();if(!client)return;
+  const {data,error}=await client.from('content_items').select('id,title,content_type,description,cover_url,content_url,is_weekly,status,created_at').eq('status','published').order('created_at',{ascending:false});
+  if(error){console.error('Supabase content load:',error);notify('تعذر تحميل المكتبة المشتركة حالياً');return}
+  sharedItems=(data||[]).map(mapSharedRow);route();
+}
+async function refreshSiteAuth(){
+  const client=sb();if(!client)return;
+  const {data:{session}}=await client.auth.getSession();
+  supabaseUser=session?.user||null;isSiteAdmin=false;
+  if(supabaseUser){
+    const {data,error}=await client.from('profiles').select('role').eq('id',supabaseUser.id).maybeSingle();
+    if(!error&&data?.role==='admin')isSiteAdmin=true;
+  }
+  $('#loginOpen').textContent=supabaseUser?(isSiteAdmin?'👑 المدير':'👤 '+(supabaseUser.email||'حسابي')):'👤 دخول';
+}
+async function signOutSite(){
+  const client=sb();if(client)await client.auth.signOut();
+  supabaseUser=null;isSiteAdmin=false;$('#loginOpen').textContent='👤 دخول';notify('تم تسجيل الخروج'); 
+}
+async function saveSharedItem(item){
+  const client=sb();if(!client||!isSiteAdmin)throw new Error('يجب تسجيل الدخول بحساب المدير أولاً');
+  const payload={title:item.title,content_type:item.type,description:item.description,cover_url:item.cover,content_url:item.url,is_weekly:item.weekly,status:'published'};
+  const {data,error}=await client.from('content_items').insert(payload).select().single();
+  if(error)throw error;
+  sharedItems.unshift(mapSharedRow(data));route();
+}
+function initSharedLibraryManager(){
+  const dialog=$('#adminDialog');if(!dialog||dialog.querySelector('#sharedLibraryManager'))return;
+  const panel=document.createElement('section');panel.id='sharedLibraryManager';panel.className='local-library-manager';
+  panel.innerHTML='<div class="library-manager-head"><div><span class="eyebrow">SUPABASE CLOUD</span><h3>إدارة المكتبة المشتركة</h3><p>العناصر المنشورة هنا تظهر للزوار من أجهزتهم بعد تحميل الموقع.</p></div><button type="button" class="soft-btn" id="refreshSharedLibrary">تحديث القائمة</button></div><div id="sharedLibraryItems"></div><small class="note">يجب إدخال رابط HTTPS مستضاف للفيديو أو اللعبة؛ الملفات المختارة من الحاسوب لا تُرفع تلقائياً إلى التخزين السحابي.</small><button type="button" class="soft-btn" id="sharedSignOut">تسجيل خروج المدير</button>';
+  dialog.appendChild(panel);const list=panel.querySelector('#sharedLibraryItems');
+  async function render(){
+    const client=sb();if(!client||!isSiteAdmin){list.innerHTML='<p class="empty">سجّل الدخول بحساب المدير لعرض أدوات الإدارة.</p>';return}
+    const {data,error}=await client.from('content_items').select('id,title,content_type,description,cover_url,content_url,is_weekly,status').order('created_at',{ascending:false});
+    if(error){list.innerHTML='<p class="empty">تعذر تحميل العناصر: '+esc(error.message)+'</p>';return}
+    list.innerHTML=(data||[]).length?(data||[]).map(x=>'<article class="library-manager-item"><div><strong>'+esc(x.title)+'</strong><small>'+esc(TYPE[x.content_type]||'الألعاب')+' · '+(x.status==='published'?'منشور':'مسودة')+(x.is_weekly?' · حلقات أسبوعية':'')+'</small></div><div class="library-manager-actions"><button type="button" class="soft-btn" data-edit-shared="'+esc(x.id)+'">تعديل</button><button type="button" class="soft-btn danger-btn" data-delete-shared="'+esc(x.id)+'">حذف</button></div></article>').join(''):'<p class="empty">لا توجد إضافات مشتركة بعد.</p>';
+  }
+  panel.querySelector('#refreshSharedLibrary').onclick=render;
+  panel.querySelector('#sharedSignOut').onclick=async()=>{await signOutSite();render()};
+  list.onclick=async e=>{
+    const edit=e.target.closest('[data-edit-shared]'),del=e.target.closest('[data-delete-shared]');if(!edit&&!del)return;
+    const client=sb();if(!client||!isSiteAdmin){notify('انتهت جلسة المدير؛ سجّل الدخول مجدداً');return}
+    if(edit){const id=edit.dataset.editShared,old=dataRow=(await client.from('content_items').select('*').eq('id',id).single()).data;if(!old){notify('تعذر تحميل العنصر');return}
+      const title=prompt('اسم العمل:',old.title);if(title===null)return;const description=prompt('الوصف:',old.description||'');if(description===null)return;const url=prompt('رابط المحتوى HTTPS:',old.content_url||'');if(url===null)return;const safe=safeUrl(url.trim());if(url.trim()&&!safe){notify('الرابط غير صالح');return}
+      const {error}=await client.from('content_items').update({title:title.trim()||old.title,description:description.trim(),content_url:safe||'',is_weekly:confirm('هل تريد إظهار شارة حلقات أسبوعية؟')}).eq('id',id);
+      if(error){notify('تعذر التعديل: '+error.message);return}notify('تم تحديث العنصر المشترك');await loadSharedContent();render();
+    }
+    if(del&&confirm('هل تريد حذف هذا العنصر من المكتبة المشتركة لجميع الزوار؟')){const {error}=await client.from('content_items').delete().eq('id',del.dataset.deleteShared);if(error){notify('تعذر الحذف: '+error.message);return}notify('تم حذف العنصر المشترك');await loadSharedContent();render()}
+  };
+  panel.dataset.ready='1';
+}
+initSharedLibraryManager();
+const oldLoginHandler=$('#loginForm').onsubmit;
+$('#loginForm').onsubmit=async e=>{
+  e.preventDefault();const client=sb(),email=$('#accountName').value.trim(),password=$('#accountPassword').value;
+  if(!email||!password){notify('أدخل البريد الإلكتروني وكلمة المرور');return}
+  if(!client){notify('تعذر الاتصال بخدمة الحسابات؛ تحقق من تحميل الاتصال');return}
+  const {data,error}=await client.auth.signInWithPassword({email,password});
+  if(error){notify('تعذر تسجيل الدخول: '+error.message);return}
+  await refreshSiteAuth();$('#loginDialog').close();$('#accountPassword').value='';
+  notify(isSiteAdmin?'مرحباً بمدير CARTIOON 👑':'تم تسجيل الدخول بنجاح');
+  if(isSiteAdmin){$('#adminDialog').showModal();initSharedLibraryManager();$('#sharedLibraryManager #refreshSharedLibrary')?.click()}
+};
+$('#adminToggle').onclick=async()=>{
+  await refreshSiteAuth();
+  if(!isSiteAdmin){$('#loginStep').hidden=false;$('#nicknameStep').hidden=true;$('#loginDialog').showModal();notify('سجّل الدخول بحساب المدير لفتح لوحة الإدارة');return}
+  $('#anionAppUrl').value=localStorage.getItem('cartioonAppDownloadUrl')||'';$('#adminDialog').showModal();
+  $('#sharedLibraryManager #refreshSharedLibrary')?.click();
+};
+const priorAddSubmit=$('#addForm').onsubmit;
+$('#addForm').onsubmit=async e=>{
+  e.preventDefault();
+  const title=$('#newTitle').value.trim(),cover=safeUrl($('#newCover').value.trim()),url=safeUrl($('#newUrl').value.trim()),file=$('#newVideoFile').files[0];
+  if(!title){notify('أدخل اسم المحتوى');return}
+  if($('#newCover').value.trim()&&!cover||$('#newUrl').value.trim()&&!url){notify('تحقق من صحة الروابط');return}
+  if(!isSiteAdmin){notify('يجب تسجيل الدخول بحساب المدير أولاً');return}
+  if(file){notify('الملفات من الحاسوب لا تُرفع إلى التخزين السحابي بعد. استخدم رابط فيديو HTTPS مستضافاً.');return}
+  if(!url){notify('أدخل رابط فيديو أو لعبة HTTPS مستضافاً حتى يتمكن الزوار من فتحه');return}
+  try{
+    await saveSharedItem({title,type:$('#newType').value,description:$('#newDescription').value.trim(),cover,url,weekly:$('#newWeekly').checked});
+    $('#adminDialog').close();e.target.reset();notify('تم نشر المحتوى في المكتبة المشتركة لجميع الزوار');location.hash=sharedItems[0].id;
+  }catch(err){console.error(err);notify('تعذرت الإضافة: '+(err.message||'خطأ غير معروف'))}
+};
+(async()=>{await refreshSiteAuth();await loadSharedContent()})();
