@@ -175,6 +175,13 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
    const pulse=.65+.35*Math.sin(p.phase);ctx.beginPath();ctx.arc(p.x,p.y,p.r*pulse,0,Math.PI*2);ctx.fillStyle='rgba(151,255,91,'+(.42*p.depth)+')';ctx.shadowBlur=isLowPower()?4:9;ctx.shadowColor='rgba(105,255,64,.58)';ctx.fill();ctx.shadowBlur=0;
    for(let j=i+1;j<particles.length;j++){const q=particles[j],ddx=p.x-q.x,ddy=p.y-q.y,d2=ddx*ddx+ddy*ddy;if(d2<maxDist*maxDist){const d=Math.sqrt(d2);ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(q.x,q.y);ctx.strokeStyle='rgba(105,235,119,'+((1-d/maxDist)*.16*Math.min(p.depth,q.depth))+')';ctx.lineWidth=.7;ctx.stroke()}}
   }
+  // Central cosmic atom: subtle nucleus with three animated orbital paths.
+  const ax=width*.5, ay=height*.58, ar=Math.min(92,Math.max(48,width*.105));
+  const pulse=.92+.08*Math.sin(time*.0014);
+  ctx.save();ctx.translate(ax,ay);ctx.globalCompositeOperation='screen';
+  const halo=ctx.createRadialGradient(0,0,2,0,0,ar*1.55);halo.addColorStop(0,'rgba(137,255,91,.13)');halo.addColorStop(.55,'rgba(70,220,105,.045)');halo.addColorStop(1,'rgba(70,220,105,0)');ctx.fillStyle=halo;ctx.beginPath();ctx.arc(0,0,ar*1.55,0,Math.PI*2);ctx.fill();
+  for(let k=0;k<3;k++){ctx.save();ctx.rotate(time*.00016*(k%2? -1:1)+k*Math.PI/3);ctx.scale(1,.42);ctx.beginPath();ctx.ellipse(0,0,ar*pulse,ar*pulse,0,0,Math.PI*2);ctx.strokeStyle='rgba(145,255,112,.58)';ctx.lineWidth=1.25;ctx.shadowBlur=12;ctx.shadowColor='rgba(105,255,75,.8)';ctx.stroke();ctx.restore();}
+  const core=ctx.createRadialGradient(-4,-5,1,0,0,13);core.addColorStop(0,'rgba(239,255,205,1)');core.addColorStop(.35,'rgba(153,255,93,.98)');core.addColorStop(1,'rgba(62,210,87,.08)');ctx.fillStyle=core;ctx.shadowBlur=22;ctx.shadowColor='rgba(133,255,81,.95)';ctx.beginPath();ctx.arc(0,0,12*pulse,0,Math.PI*2);ctx.fill();ctx.restore();
   raf=requestAnimationFrame(draw)
  }
  function start(){if(!raf&&!document.hidden){last=performance.now();raf=requestAnimationFrame(draw)}}
