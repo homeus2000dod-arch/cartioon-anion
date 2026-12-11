@@ -224,7 +224,7 @@ function initSharedLibraryManager(){
   list.onclick=async e=>{
     const edit=e.target.closest('[data-edit-shared]'),del=e.target.closest('[data-delete-shared]');if(!edit&&!del)return;
     const client=sb();if(!client||!isSiteAdmin){notify('انتهت جلسة المدير؛ سجّل الدخول مجدداً');return}
-    if(edit){const id=edit.dataset.editShared,old=dataRow=(await client.from('content_items').select('*').eq('id',id).single()).data;if(!old){notify('تعذر تحميل العنصر');return}
+    if(edit){const id=edit.dataset.editShared;const {data:old,error:loadError}=await client.from('content_items').select('*').eq('id',id).single();if(loadError||!old){notify('تعذر تحميل العنصر'+(loadError?': '+loadError.message:''));return}
       const title=prompt('اسم العمل:',old.title);if(title===null)return;const description=prompt('الوصف:',old.description||'');if(description===null)return;const url=prompt('رابط المحتوى HTTPS:',old.content_url||'');if(url===null)return;const safe=safeUrl(url.trim());if(url.trim()&&!safe){notify('الرابط غير صالح');return}
       const {error}=await client.from('content_items').update({title:title.trim()||old.title,description:description.trim(),content_url:safe||'',is_weekly:confirm('هل تريد إظهار شارة حلقات أسبوعية؟')}).eq('id',id);
       if(error){notify('تعذر التعديل: '+error.message);return}notify('تم تحديث العنصر المشترك');await loadSharedContent();render();
