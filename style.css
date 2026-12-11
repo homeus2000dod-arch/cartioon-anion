@@ -122,3 +122,9 @@ body{position:relative;isolation:isolate}
 @keyframes orbit-spin{from{transform:translate(-50%,-50%) rotate(0deg)}to{transform:translate(-50%,-50%) rotate(360deg)}}
 @keyframes atom-drift{0%,100%{translate:0 0}50%{translate:0 -17px}}
 @media(prefers-reduced-motion:reduce){.atom,.atom-orbit{animation:none!important}}
+
+/* Homepage hero download action */
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}
+.hero-install-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:10px 20px;border:1px solid var(--green);border-radius:11px;background:linear-gradient(135deg,#102719,#0b1a10);color:var(--green);font:900 13px Cairo;cursor:pointer;box-shadow:0 0 14px #8cff3822;transition:background .2s ease,box-shadow .2s ease,transform .2s ease}
+.hero-install-btn:hover{background:#17351d;box-shadow:0 0 20px #8cff3860;transform:translateY(-2px)}
+@media(max-width:600px){.hero-actions{gap:8px}.hero-actions button{flex:1 1 145px}}
