@@ -62,7 +62,7 @@
       <div class="entry-divider"><span>أو باستخدام رقم الهاتف</span></div>
       <form id="entryPhoneForm" class="entry-phone-form">
         <label for="entryPhone">رقم الهاتف مع مفتاح الدولة</label>
-        <input id="entryPhone" type="tel" autocomplete="tel" placeholder="+20 1xxxxxxxxx" required>
+        <div class="phone-country-row"><select id="entryPhoneCountry" aria-label="الدولة ومفتاح الاتصال"><option value="+20">🇪🇬 مصر +20</option><option value="+966">🇸🇦 السعودية +966</option><option value="+971">🇦🇪 الإمارات +971</option><option value="+965">🇰🇼 الكويت +965</option><option value="+974">🇶🇦 قطر +974</option><option value="+973">🇧🇭 البحرين +973</option><option value="+968">🇴🇲 عُمان +968</option><option value="+962">🇯🇴 الأردن +962</option><option value="+964">🇮🇶 العراق +964</option><option value="+212">🇲🇦 المغرب +212</option><option value="+213">🇩🇿 الجزائر +213</option><option value="+216">🇹🇳 تونس +216</option><option value="+249">🇸🇩 السودان +249</option><option value="+1">🇺🇸 الولايات المتحدة +1</option><option value="+44">🇬🇧 المملكة المتحدة +44</option></select><input id="entryPhone" type="tel" autocomplete="tel-national" inputmode="tel" placeholder="رقم الهاتف" required></div>
         <button type="submit" class="adventure-button phone-submit">إرسال رمز التحقق</button>
       </form>
       <form id="entryOtpForm" class="entry-phone-form" hidden>
@@ -90,9 +90,9 @@
 <a class="anion-link" href="#anion" data-nav="anion">AniOn للألعاب</a>
 </nav>
 <div class="header-actions">
-<button id="commandBtn" class="outline" title="بحث سريع Ctrl+K">⌕</button>
+<input id="commandBtn" class="outline header-search-trigger" type="search" placeholder="⌕ بحث في الأقسام الخمسة…" readonly aria-label="البحث في الأقسام الخمسة" title="بحث سريع Ctrl+K">
 <button id="favoritesBtn" class="outline">♡ المفضلة</button>
-<button id="loginOpen" class="outline">👤 دخول</button>
+<button id="loginOpen" class="outline login-open-btn">👤 تسجيل دخول</button>
 <label class="theme-control" title="اختر لون الموقع">
 <span class="theme-label">🎨 لون الموقع</span>
 <select id="themeSelect" aria-label="لون الموقع">
