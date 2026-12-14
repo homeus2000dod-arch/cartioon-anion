@@ -3,7 +3,7 @@
 (function(){
   if(!window.supabase?.createClient){console.error('Supabase SDK did not load.');return;}
   window.cartioonSupabase=window.supabase.createClient(
-    'https://dbdsxqaipgggqlortupyu.supabase.co',
+    'https://dbdsxqaipggqlortupyu.supabase.co',
     'sb_publishable_tlaTrlLlKePC9_uvDdyY_Q_-iq8Tmcz'
   );
 })();
