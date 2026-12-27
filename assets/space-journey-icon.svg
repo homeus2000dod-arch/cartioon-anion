@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+<defs>
+ <radialGradient id="bg" cx="48%" cy="42%" r="70%"><stop stop-color="#173c78"/><stop offset=".48" stop-color="#10143d"/><stop offset="1" stop-color="#030713"/></radialGradient>
+ <radialGradient id="planet" cx="32%" cy="25%" r="75%"><stop stop-color="#a8efff"/><stop offset=".24" stop-color="#348bce"/><stop offset=".72" stop-color="#18336e"/><stop offset="1" stop-color="#080d2c"/></radialGradient>
+ <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#7ff7ff"/><stop offset=".45" stop-color="#448aff"/><stop offset="1" stop-color="#bd68ff"/></linearGradient>
+ <linearGradient id="ship" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#fff"/><stop offset=".5" stop-color="#a9d5f4"/><stop offset="1" stop-color="#355d9c"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff0a5"/><stop offset=".45" stop-color="#ffbd42"/><stop offset="1" stop-color="#bd5b12"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="9" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="soft"><feGaussianBlur stdDeviation="3"/></filter>
+ <clipPath id="clip"><circle cx="256" cy="256" r="244"/></clipPath>
+</defs>
+<circle cx="256" cy="256" r="252" fill="#050916" stroke="#8adfff" stroke-width="7"/>
+<g clip-path="url(#clip)">
+ <rect width="512" height="512" fill="url(#bg)"/>
+ <g fill="#fff">
+  <circle cx="54" cy="90" r="2.4"/><circle cx="103" cy="45" r="1.8"/><circle cx="190" cy="83" r="2"/><circle cx="424" cy="69" r="2.2"/><circle cx="470" cy="160" r="1.7"/><circle cx="54" cy="290" r="1.6"/><circle cx="443" cy="333" r="2"/><circle cx="95" cy="416" r="1.7"/><circle cx="382" cy="447" r="2.2"/><circle cx="300" cy="44" r="1.6"/>
+ </g>
+ <path d="M-20 195 C90 35 220 25 340 110 S520 230 540 60" fill="none" stroke="#a04dff" stroke-width="25" opacity=".18" filter="url(#soft)"/>
+ <circle cx="370" cy="150" r="76" fill="none" stroke="url(#ring)" stroke-width="17" opacity=".28" filter="url(#glow)"/>
+ <ellipse cx="370" cy="150" rx="76" ry="29" fill="none" stroke="#a7f5ff" stroke-width="5" opacity=".7" transform="rotate(-28 370 150)"/>
+ <circle cx="370" cy="150" r="39" fill="#02030b"/><circle cx="370" cy="150" r="53" fill="none" stroke="#ffad55" stroke-width="9" opacity=".8" filter="url(#glow)"/>
+ <circle cx="126" cy="300" r="112" fill="url(#planet)" stroke="#75cfff" stroke-width="3"/>
+ <path d="M31 282 Q83 240 145 267 T238 255 M34 326 Q93 291 153 321 T223 311 M61 365 Q113 340 185 366" fill="none" stroke="#8be7ff" stroke-width="10" opacity=".23"/>
+ <path d="M23 248 Q122 192 225 260" fill="none" stroke="#c1f6ff" stroke-width="4" opacity=".35"/>
+ <ellipse cx="256" cy="345" rx="208" ry="58" fill="none" stroke="url(#ring)" stroke-width="9" opacity=".7" transform="rotate(-13 256 345)"/>
+ <ellipse cx="256" cy="345" rx="208" ry="58" fill="none" stroke="#a7f7ff" stroke-width="2" opacity=".8" transform="rotate(-13 256 345)"/>
+ <g transform="translate(276 255)" filter="url(#glow)">
+  <path d="M0 -128 C-25 -96 -36 -50 -33 8 L-90 68 L-55 79 L-20 52 L-13 105 L0 124 L13 105 L20 52 L55 79 L90 68 L33 8 C36 -50 25 -96 0 -128Z" fill="url(#ship)" stroke="#e4f7ff" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M0 -90 L-15 -25 L0 4 L15 -25Z" fill="#0a3c78" stroke="#8ef5ff" stroke-width="4"/>
+  <path d="M-15 56 L-25 121 L-5 100Z M15 56 L25 121 L5 100Z" fill="#33dfff" opacity=".95"/>
+  <path d="M-48 70 L-85 112 L-48 98Z M48 70 L85 112 L48 98Z" fill="#ff554f"/>
+ </g>
+ <path d="M254 386 L256 472 L276 411 L256 435 L236 411Z" fill="#39dfff" opacity=".65" filter="url(#glow)"/>
+ <path d="M0 458 Q135 412 256 456 T512 448 V512 H0Z" fill="#0a1c3c" opacity=".9"/>
+ <text x="256" y="473" text-anchor="middle" font-family="Arial,sans-serif" font-size="27" font-weight="900" letter-spacing="2" fill="url(#gold)" stroke="#3c1b08" stroke-width="1.5">SPACE JOURNEY</text>
+ <text x="256" y="500" text-anchor="middle" font-family="Arial,sans-serif" font-size="20" font-weight="900" fill="#e9f7ff">3D</text>
+</g>
+</svg>
