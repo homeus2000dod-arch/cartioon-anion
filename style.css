@@ -555,3 +555,22 @@ body.entry-locked{overflow:hidden}
  .game-detail-page .poki-toolbar{flex-wrap:wrap;gap:8px}
  .game-detail-page .poki-toolbar>div{margin-inline-start:auto}
 }
+
+/* Premium dark presentation for both featured game pages */
+.game-detail-page{background:radial-gradient(ellipse at 50% -15%,#142d24 0%,#080d12 48%,#05080d 100%)!important;color:#f2f7f2!important}
+.game-detail-page .page-toolbar,.game-detail-page .game-detail-heading{color:#f2f7f2!important}
+.game-detail-page .game-detail-heading p{color:#aab9ae!important}
+.game-detail-page .poki-toolbar{background:#101b17!important;color:#eff8ef!important;border:1px solid #294638!important}
+.game-detail-page .poki-toolbar strong{color:#eff8ef!important}
+.game-detail-page .game-square-btn{background:#14241c!important;color:#b8f27b!important;border-color:#355b3b!important}
+.game-detail-page .poki-screen{background:#030a08!important;border:1px solid #24472e!important}
+.game-detail-page .game-description,.game-detail-page .poki-side-card{background:linear-gradient(145deg,#101b17,#0b1210)!important;border:1px solid #294638!important;color:#e5efe6!important}
+.game-detail-page .game-description h2,.game-detail-page .game-description h3,.game-detail-page .poki-side-card h3{color:#9fe36b!important}
+.game-detail-page .game-description p,.game-detail-page .poki-side-card p{color:#a9b9ac!important}
+.game-detail-page .related-game{color:#e7f0e8!important;border-color:#263d2d!important}
+.game-detail-page .related-game small{color:#9caf9f!important}
+.game-detail-page .game-detail-heading .soft-btn,.game-detail-page .page-toolbar .back-btn{background:#14241c!important;color:#d9f4d4!important;border-color:#355b3b!important}
+.game-detail-page:has(iframe[src*="electric-racing.html"]){background:radial-gradient(ellipse at 50% -10%,#173823 0%,#09120d 42%,#05090a 100%)!important}
+.game-detail-page:has(iframe[src*="electric-racing.html"]) .poki-screen{border-color:#376b37!important;box-shadow:0 14px 36px #0009!important}
+.game-detail-page:has(iframe[src*="electric-racing.html"]) .poki-toolbar{background:#101c14!important}
+.game-detail-page:has(iframe[src*="electric-racing.html"]) .game-square-btn{background:#152719!important;color:#b4f16a!important;border-color:#416a37!important}
