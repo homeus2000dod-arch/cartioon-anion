@@ -593,3 +593,47 @@ body.entry-locked{overflow:hidden}
 .game-detail-page:has(iframe[src*="electric-racing.html"]) .poki-screen{border-color:#376b37!important;box-shadow:0 14px 36px #0009!important}
 .game-detail-page:has(iframe[src*="electric-racing.html"]) .poki-toolbar{background:#101c14!important}
 .game-detail-page:has(iframe[src*="electric-racing.html"]) .game-square-btn{background:#152719!important;color:#b4f16a!important;border-color:#416a37!important}
+
+
+/* Unified dark-green game detail theme: override legacy Space Journey aqua skin */
+.game-detail-page:has(.space-journey-frame){
+  background:radial-gradient(ellipse at 50% -12%,#173823 0%,#0a1510 44%,#05090a 100%)!important;
+  color:#edf6ed!important;
+}
+.game-detail-page:has(.space-journey-frame) .poki-toolbar{
+  background:linear-gradient(145deg,#101d15,#0b130f)!important;
+  color:#f0f7ef!important;border:1px solid #294632!important;
+  box-shadow:0 10px 28px #0008!important;
+}
+.game-detail-page:has(.space-journey-frame) .poki-toolbar strong{color:#eff8ef!important}
+.game-detail-page:has(.space-journey-frame) .poki-toolbar .soft-btn,
+.game-detail-page:has(.space-journey-frame) .game-square-btn{
+  background:#15271b!important;color:#b9f27a!important;border:1px solid #41613d!important;
+}
+.game-detail-page:has(.space-journey-frame) .poki-screen{
+  background:#030a08!important;border:1px solid #31563a!important;
+  box-shadow:0 14px 36px #0009!important;
+}
+.game-detail-page:has(.space-journey-frame) .game-description,
+.game-detail-page:has(.space-journey-frame) .poki-side-card{
+  background:linear-gradient(145deg,#101d15,#0a120e)!important;
+  border:1px solid #294632!important;color:#e5efe5!important;
+  box-shadow:0 10px 28px #0006!important;
+}
+.game-detail-page:has(.space-journey-frame) .game-description h2,
+.game-detail-page:has(.space-journey-frame) .game-description h3,
+.game-detail-page:has(.space-journey-frame) .poki-side-card h3{color:#a8e875!important}
+.game-detail-page:has(.space-journey-frame) .game-description p,
+.game-detail-page:has(.space-journey-frame) .poki-side-card p,
+.game-detail-page:has(.space-journey-frame) .poki-side-card .eyebrow{color:#a9bba9!important}
+.game-detail-page:has(.space-journey-frame) .related-game{
+  background:#122219!important;color:#e5f0e5!important;border:1px solid #294632!important;
+}
+.game-detail-page:has(.space-journey-frame) .related-game small{color:#9fb59f!important}
+.game-detail-page:has(.space-journey-frame) .comments-panel{
+  background:#0c1711!important;border:1px solid #294632!important;color:#e8f1e8!important;
+}
+.game-detail-page:has(.space-journey-frame) .comments-panel input,
+.game-detail-page:has(.space-journey-frame) .comments-panel textarea{
+  background:#07100b!important;color:#eef7ee!important;border-color:#34533b!important;
+}
