@@ -68,8 +68,10 @@
       </form>
       <form id="entryOtpForm" class="entry-phone-form" hidden>
         <label for="entryOtp">رمز التحقق الذي وصلك</label>
-        <input id="entryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="8" placeholder="أدخل الرمز" required>
+        <input id="entryOtp" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" placeholder="أدخل الرمز المكوّن من 6 أرقام" required>
         <button type="submit" class="adventure-button phone-submit">تأكيد الرمز</button>
+        <button type="button" id="entryPhoneResend" class="guest-entry" disabled>إعادة الإرسال بعد 30 ثانية</button>
+        <button type="button" id="entryPhoneChange" class="guest-entry">تغيير رقم الهاتف</button>
       </form>
       <button type="button" id="entryGuest" class="guest-entry">المتابعة كزائر</button>
       <p class="entry-security-note">تسجيل الدخول الآمن يحفظ جلستك؛ المتابعة كزائر لا تحفظ تسجيل دخول دائم.</p>
