@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600">
+<defs>
+ <radialGradient id="bg"><stop stop-color="#263d86"/><stop offset=".48" stop-color="#11163e"/><stop offset="1" stop-color="#030611"/></radialGradient>
+ <linearGradient id="neb" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#24d5ff" stop-opacity=".85"/><stop offset=".5" stop-color="#8b42ff" stop-opacity=".7"/><stop offset="1" stop-color="#ff4da6" stop-opacity=".15"/></linearGradient>
+ <radialGradient id="planet"><stop stop-color="#c8f4ff"/><stop offset=".55" stop-color="#3186cb"/><stop offset="1" stop-color="#10234d"/></radialGradient>
+ <linearGradient id="ring"><stop stop-color="#b9f5ff" stop-opacity=".1"/><stop offset=".5" stop-color="#d4f5ff"/><stop offset="1" stop-color="#8d76ff" stop-opacity=".1"/></linearGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="10" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect width="600" height="600" fill="url(#bg)"/>
+<path d="M-30 290 Q130 130 280 270 T650 205 L650 390 Q430 300 260 420 T-30 470Z" fill="url(#neb)" opacity=".8" filter="url(#glow)"/>
+<g fill="#fff"><circle cx="60" cy="72" r="2"/><circle cx="140" cy="150" r="2"/><circle cx="510" cy="90" r="2.5"/><circle cx="465" cy="210" r="1.5"/><circle cx="80" cy="370" r="2"/><circle cx="530" cy="430" r="2"/><circle cx="400" cy="65" r="1.5"/><circle cx="230" cy="80" r="1.4"/><circle cx="320" cy="170" r="1.5"/><circle cx="170" cy="480" r="2"/></g>
+<circle cx="415" cy="280" r="115" fill="none" stroke="url(#ring)" stroke-width="18" transform="rotate(-22 415 280)" opacity=".9"/>
+<circle cx="415" cy="280" r="78" fill="url(#planet)" stroke="#a8eaff" stroke-opacity=".5" stroke-width="3"/>
+<path d="M345 260 Q415 220 485 260 M350 300 Q420 330 480 295" fill="none" stroke="#b6e9ff" stroke-opacity=".4" stroke-width="9"/>
+<circle cx="172" cy="280" r="58" fill="#05040d" stroke="#d28bff" stroke-width="6" filter="url(#glow)"/>
+<ellipse cx="172" cy="280" rx="91" ry="25" fill="none" stroke="#ff9de7" stroke-width="9" transform="rotate(-24 172 280)" filter="url(#glow)"/>
+<g transform="translate(275 160) rotate(24)"><path d="M0 58 L92 18 L76 72 L32 90Z" fill="#f4fbff" stroke="#4ce5ff" stroke-width="4"/><path d="M30 78 L5 116 L45 92 M68 67 L110 92 L80 91" fill="#5cc9ff"/><path d="M38 53 L66 40 L60 66Z" fill="#172a56"/><path d="M-2 62 L-28 77 L-3 82Z" fill="#ffb45d"/></g>
+<path d="M0 0H600V600H0Z" fill="none" stroke="#72e9ff" stroke-opacity=".35" stroke-width="8"/>
+<rect x="22" y="454" width="556" height="122" rx="20" fill="#030817" fill-opacity=".78" stroke="#70eaff" stroke-opacity=".55"/>
+<text x="300" y="505" text-anchor="middle" font-family="Arial,sans-serif" font-size="36" font-weight="900" letter-spacing="2" fill="#fff">SPACE JOURNEY 3D</text>
+<text x="300" y="544" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="700" fill="#8cecff">رحلة عبر الكون</text>
+</svg>
