@@ -408,9 +408,39 @@ body.entry-locked{overflow:hidden}
 }
 
 /* Space Journey: Poki-like embedded game view */
-.game-detail-page:has(.space-journey-frame) .poki-layout{grid-template-columns:minmax(0,1fr)}
-.game-detail-page:has(.space-journey-frame) .poki-aside{display:none}
-.game-detail-page:has(.space-journey-frame) .poki-main{width:100%}
-.space-journey-frame{display:block;width:100%;height:min(78vh,900px);min-height:520px;border:0;background:#020611}
-.space-journey-open{display:inline-flex;align-items:center;gap:8px;margin-inline-start:8px}
-@media(max-width:700px){.space-journey-frame{height:72vh;min-height:430px}}
+/* Space Journey game page: Poki-inspired arcade presentation */
+.game-detail-page:has(.space-journey-frame){max-width:none!important;width:100%;min-height:100vh;margin:0!important;padding:18px clamp(12px,3vw,42px) 30px!important;background:linear-gradient(135deg,#a8fff0 0%,#76f3e9 48%,#b9fff0 100%);color:#102b43}
+.game-detail-page:has(.space-journey-frame) .page-toolbar,
+.game-detail-page:has(.space-journey-frame) .game-detail-heading{display:none!important}
+.game-detail-page:has(.space-journey-frame) .poki-layout{width:min(1180px,100%);margin:0 auto;grid-template-columns:minmax(0,1fr) 126px;gap:16px;align-items:start;padding:0}
+.game-detail-page:has(.space-journey-frame) .poki-main{min-width:0;display:flex;flex-direction:column}
+.game-detail-page:has(.space-journey-frame) .poki-screen{order:1;aspect-ratio:16/9;min-height:0;border:0;border-radius:12px 12px 0 0;box-shadow:0 8px 24px #164c5550;background:#020611}
+.game-detail-page:has(.space-journey-frame) .space-journey-frame{display:block;width:100%;height:100%;min-height:0;aspect-ratio:16/9;border:0;background:#020611}
+.game-detail-page:has(.space-journey-frame) .poki-toolbar{order:2;min-height:62px;padding:10px 16px;background:#fff;color:#12334a;border:0;border-radius:0 0 12px 12px;box-shadow:0 7px 20px #164c5530}
+.game-detail-page:has(.space-journey-frame) .poki-toolbar .soft-btn{background:#f2fbff;color:#0879a8;border:1px solid #d7edf5}
+.game-detail-page:has(.space-journey-frame) .game-description{order:3;background:#ffffffc9;border-color:#d3f2ee;color:#12334a}
+.game-detail-page:has(.space-journey-frame) .game-description p{color:#456477}
+.game-detail-page:has(.space-journey-frame) .poki-aside{display:grid;gap:12px;position:sticky;top:12px}
+.game-detail-page:has(.space-journey-frame) .poki-side-card{padding:10px;background:#fff;border:0;border-radius:14px;box-shadow:0 7px 20px #164c5530;color:#14344a}
+.game-detail-page:has(.space-journey-frame) .poki-side-card .eyebrow{color:#0b88ae}
+.game-detail-page:has(.space-journey-frame) .poki-side-card h3{color:#123b56}
+.game-detail-page:has(.space-journey-frame) .poki-side-card p{color:#557082}
+.game-detail-page:has(.space-journey-frame) .related-game{color:#15374d;border-color:#e3f1f3}
+.game-detail-page:has(.space-journey-frame) .related-game small{color:#678493}
+.game-detail-page:has(.space-journey-frame) .related-game:hover strong{color:#008db6}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:first-child{min-height:90px}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:first-child .eyebrow{font-size:12px;font-weight:900}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:first-child p{font-size:10px;margin:5px 0}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:nth-child(2) .related-game{grid-template-columns:1fr;justify-items:center;text-align:center;gap:4px;padding:9px 2px}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:nth-child(2) .related-game>span{grid-row:auto;font-size:25px}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:nth-child(2) .related-game strong{font-size:9px}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:nth-child(2) .related-game small{font-size:8px}
+.game-detail-page:has(.space-journey-frame) .poki-aside .poki-side-card:nth-child(2) h3{font-size:11px;text-align:center}
+@media(max-width:760px){
+ .game-detail-page:has(.space-journey-frame){padding:10px 8px 22px!important}
+ .game-detail-page:has(.space-journey-frame) .poki-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ .game-detail-page:has(.space-journey-frame) .poki-aside{position:static;grid-template-columns:1fr}
+ .game-detail-page:has(.space-journey-frame) .poki-screen,.game-detail-page:has(.space-journey-frame) .space-journey-frame{aspect-ratio:16/9;min-height:230px}
+ .game-detail-page:has(.space-journey-frame) .poki-toolbar{align-items:center;flex-direction:row;flex-wrap:wrap}
+}
+
