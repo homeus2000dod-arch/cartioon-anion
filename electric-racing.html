@@ -12,10 +12,10 @@
 <div class="bottom"><div class="panel help">التحكم: ← → أو A / D للتوجيه · ↑ أو W للتسارع · ↓ أو S للفرامل · Shift للنيترو</div><div class="touch"><button data-key="left">◀</button><button data-key="right">▶</button><button data-key="nitro">⚡</button></div></div></div>
 <div class="center" id="start"><div class="dialog"><h1>ELECTRIC RACING</h1><p>انطلق على الطريق السريع، تفادَ السيارات المنافسة، واجمع أكبر عدد من النقاط. استخدم النيترو عندما تحتاج إلى دفعة سرعة!</p><button class="primary" id="play">ابدأ السباق</button></div></div>
 <div class="center" id="over" hidden><div class="dialog"><h1>انتهى السباق!</h1><p id="result"></p><button class="primary" id="again">سباق جديد</button></div></div>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+
 <script>
 (()=>{'use strict';
-const root=document.getElementById('game');if(!window.THREE){
+const root=document.getElementById('game');if(true){
 /* Offline-safe pseudo-3D fallback: the race remains playable if the Three.js CDN is unavailable. */
 const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');root.appendChild(canvas);
 let W=0,H=0,dpr=1,active=false,paused=false,ended=false,speed=0,distance=0,score=0,playerX=0,steer=0,last=performance.now(),spawn=0;
@@ -26,11 +26,11 @@ function reset(){active=true;paused=false;ended=false;speed=0;distance=0;score=0
 function finish(){active=false;ended=true;$('result').textContent='المسافة: '+Math.floor(distance)+' متر · النقاط: '+score;$('over').hidden=false}
 function polygon(points,fill){ctx.fillStyle=fill;ctx.beginPath();points.forEach((p,i)=>i?ctx.lineTo(p[0],p[1]):ctx.moveTo(p[0],p[1]));ctx.closePath();ctx.fill()}
 function roadAt(y){const t=Math.max(0,Math.min(1,(y-H*.28)/(H*.72)));const half=W*(.045+t*.48);return {l:W/2-half,r:W/2+half,half,t}}
-function drawCar(x,y,w,h,color,player=false){ctx.save();ctx.translate(x,y);ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,h*.88,w*.65,h*.17,0,0,Math.PI*2);ctx.fill();polygon([[-w*.48,h*.22],[-w*.38,-h*.32],[-w*.23,-h*.48],[w*.23,-h*.48],[w*.4,-h*.28],[w*.5,h*.2],[w*.42,h*.58],[-w*.42,h*.58]],color);polygon([[-w*.27,-h*.25],[-w*.17,-h*.43],[w*.17,-h*.43],[w*.29,-h*.23]],'#10283d');ctx.fillStyle='#dffaff';ctx.fillRect(-w*.34,h*.31,w*.16,h*.07);ctx.fillRect(w*.18,h*.31,w*.16,h*.07);ctx.fillStyle='#10141c';ctx.fillRect(-w*.53,h*.05,w*.12,h*.3);ctx.fillRect(w*.41,h*.05,w*.12,h*.3);if(player){ctx.shadowColor='#18eaff';ctx.shadowBlur=18;ctx.fillStyle='#21eaff';ctx.fillRect(-w*.28,h*.58,w*.56,h*.035)}ctx.restore()}
-function render(t){const dt=Math.min((t-last)/1000,.04);last=t;const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#06142e');sky.addColorStop(.48,'#28658b');sky.addColorStop(1,'#b6d9e7');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-polygon([[0,H*.43],[W*.12,H*.28],[W*.24,H*.4],[W*.39,H*.25],[W*.55,H*.42],[W*.73,H*.26],[W,H*.42],[W,H],[0,H]],'#1b3944');
-ctx.fillStyle='#39784c';ctx.fillRect(0,H*.46,W,H*.54);
-const horizon=H*.28;for(let i=0;i<24;i++){const y=horizon+(i/24)*(H-horizon),scale=(y-horizon)/(H-horizon);const x=(i%2?W*.05:W*.95);ctx.fillStyle=i%2?'#244f3d':'#285b45';ctx.beginPath();ctx.arc(x,y,4+scale*19,0,Math.PI*2);ctx.fill()}
+function drawCar(x,y,w,h,color,player=false){ctx.save();ctx.translate(x,y);ctx.fillStyle='#0008';ctx.beginPath();ctx.ellipse(0,h*.88,w*.65,h*.17,0,0,Math.PI*2);ctx.fill();polygon([[-w*.48,h*.22],[-w*.38,-h*.32],[-w*.23,-h*.48],[w*.23,-h*.48],[w*.4,-h*.28],[w*.5,h*.2],[w*.42,h*.58],[-w*.42,h*.58]],color);polygon([[-w*.27,-h*.25],[-w*.17,-h*.43],[w*.17,-h*.43],[w*.29,-h*.23]],'#10283d');ctx.fillStyle='#dffaff';ctx.fillRect(-w*.34,h*.31,w*.16,h*.07);ctx.fillRect(w*.18,h*.31,w*.16,h*.07);ctx.fillStyle='#10141c';ctx.fillRect(-w*.53,h*.05,w*.12,h*.3);ctx.fillRect(w*.41,h*.05,w*.12,h*.3);if(player){ctx.shadowColor='#9cff38';ctx.shadowBlur=18;ctx.fillStyle='#aaff39';ctx.fillRect(-w*.28,h*.58,w*.56,h*.035)}ctx.restore()}
+function render(t){const dt=Math.min((t-last)/1000,.04);last=t;const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#0c3d20');sky.addColorStop(.48,'#268342');sky.addColorStop(1,'#8acb62');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+polygon([[0,H*.43],[W*.12,H*.28],[W*.24,H*.4],[W*.39,H*.25],[W*.55,H*.42],[W*.73,H*.26],[W,H*.42],[W,H],[0,H ]],'#1d572d');
+ctx.fillStyle='#4b9a38';ctx.fillRect(0,H*.46,W,H*.54);
+const horizon=H*.28;for(let i=0;i<24;i++){const y=horizon+(i/24)*(H-horizon),scale=(y-horizon)/(H-horizon);const x=(i%2?W*.05:W*.95);ctx.fillStyle=i%2?'#1d5b2c':'#2b7138';ctx.beginPath();ctx.arc(x,y,4+scale*19,0,Math.PI*2);ctx.fill()}
 const bottom=roadAt(H),top=roadAt(horizon);polygon([[top.l,horizon],[top.r,horizon],[bottom.r,H],[bottom.l,H]],'#202b39');polygon([[top.l,horizon],[top.l+4,horizon],[bottom.l+8,H],[bottom.l,H]],'#e8f5ff');polygon([[top.r-4,horizon],[top.r,horizon],[bottom.r,H],[bottom.r-8,H]],'#e8f5ff');
 for(let i=0;i<14;i++){const phase=((i/14+(distance*.012)%1)%1),y=horizon+phase*(H-horizon),r=roadAt(y),dash=Math.max(2,phase*H*.045);if(i%2===0){for(const lane of [-1/3,1/3]){const x=W/2+r.half*lane;ctx.fillStyle='#f4f7ed';ctx.fillRect(x-dash*.11,y,dash*.22,dash*1.6)}}}
 for(let side of [-1,1])for(let i=0;i<8;i++){const phase=((i/8+(distance*.01)%1)%1),y=horizon+phase*(H-horizon),r=roadAt(y),x=W/2+side*(r.half+12+phase*W*.08),size=2+phase*15;ctx.fillStyle='#16d9f4';ctx.fillRect(x-size*.12,y-size*2,size*.24,size*2);ctx.fillStyle='#bffaff';ctx.beginPath();ctx.arc(x,y-size*2,size*.28,0,Math.PI*2);ctx.fill()}
@@ -39,7 +39,7 @@ traffic.forEach(car=>{car.z+=dt*(.12+speed/520);if(car.z>1.12){car.z=-.12;car.x=
 $('speed').textContent=Math.round(speed);$('distance').textContent=Math.floor(distance);$('score').textContent=score}
 traffic.sort((a,b)=>a.z-b.z).forEach(car=>{const y=horizon+car.z*(H-horizon),r=roadAt(y),x=W/2+car.x*r.half,w=10+car.z*40,h=18+car.z*67;drawCar(x,y,w,h,car.color)});
 const pr=roadAt(H*.84),px=W/2+playerX*pr.half;drawCar(px,H*.83,Math.max(45,W*.055),Math.max(70,H*.14),'#087ee8',true);
-if(active&&keys.nitro){ctx.fillStyle='#21eaff33';ctx.fillRect(0,H*.7,W,H*.3)}
+if(active&&keys.nitro){ctx.fillStyle='#baff4a33';ctx.fillRect(0,H*.7,W,H*.3)}
 if(active&&!paused&&speed>0&&Math.random()<.004){} 
 requestAnimationFrame(render)}
 addEventListener('keydown',e=>{keys[e.code]=true;if(['ArrowUp','ArrowDown','ArrowLeft','ArrowRight','Space'].includes(e.code))e.preventDefault()});
