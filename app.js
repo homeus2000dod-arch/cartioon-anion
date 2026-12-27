@@ -156,7 +156,21 @@ function showProfileSetup(user=null,mode='guest'){
  $('#profileNickname').focus();
 }
 
-async function entryComplete(user){showProfileSetup(user,'authenticated')}
+let entryAuthUserId=null;
+async function entryComplete(user){
+ if(!user)return;
+ if(entryAuthUserId===user.id)return;
+ entryAuthUserId=user.id;
+ const meta=user.user_metadata||{};
+ if(meta.nickname){
+  profile={nickname:meta.nickname,avatar:meta.avatar_url||cartioonAvatarUrl(0),mode:'authenticated',updatedAt:Date.now()};
+  save('cartioonProfile',profile);renderProfileButton();
+  entryExperience?.classList.add('entry-hidden');entryExperience?.setAttribute('aria-hidden','true');
+  entryExperience?.classList.remove('entry-modal-mode');document.body.classList.remove('entry-locked');
+  return;
+ }
+ showProfileSetup(user,'authenticated');
+}
 function setEntryOrbitRate(rate){entryIntro?.querySelectorAll('.entry-orbit,.entry-halo').forEach(el=>el.getAnimations().forEach(animation=>{animation.playbackRate=rate}))}
 function accelerateEntryAtoms(duration=3400,finalRate=5.2){return new Promise(resolve=>{const reduceMotion=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;if(reduceMotion){resolve();return}const start=performance.now();setEntryOrbitRate(1.65);const tick=now=>{const t=Math.min(1,(now-start)/duration);const eased=t*t*(3-2*t);const rate=1.65+(finalRate-1.65)*eased;setEntryOrbitRate(rate);if(t<1)requestAnimationFrame(tick);else resolve()};requestAnimationFrame(tick)})}
 $('#beginAdventure')?.addEventListener('click',async()=>{if(entryBusy)return;entryBusy=true;entryExperience?.classList.add('entry-charging');await accelerateEntryAtoms(3400,5.2);entryTransition?.classList.add('active');setTimeout(()=>{entryExperience?.classList.remove('entry-charging');entryTransition?.classList.remove('active');setEntryOrbitRate(1);entryShowLogin();entryBusy=false},1050)});
@@ -177,7 +191,22 @@ function closeLoginModal(){entryExperience?.classList.remove('entry-modal-mode')
 if($('#loginOpen'))$('#loginOpen').addEventListener('click',openLoginModal);
 document.addEventListener('click',e=>{if(e.target.closest('#heroLoginOpen'))openLoginModal();if(e.target.closest('#entryModalClose'))closeLoginModal();if(e.target===entryExperience&&entryExperience.classList.contains('entry-modal-mode'))closeLoginModal()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&entryExperience?.classList.contains('entry-modal-mode'))closeLoginModal()});
-async function initializeEntryGate(){if(!entryExperience)return;document.body.classList.add('entry-locked');if(authClient){try{const {data,error}=await authClient.auth.getSession();if(error)throw error;if(data?.session?.user){const user=data.session.user,meta=user.user_metadata||{};if(meta.nickname){profile={nickname:meta.nickname,avatar:meta.avatar_url||cartioonAvatarUrl(0),mode:'authenticated',updatedAt:Date.now()};save('cartioonProfile',profile);renderProfileButton();entryExperience.classList.add('entry-hidden');entryExperience.setAttribute('aria-hidden','true');document.body.classList.remove('entry-locked')}else showProfileSetup(user,'authenticated');return}authClient.auth.onAuthStateChange((event,session)=>{if(event==='SIGNED_IN'&&session?.user)entryComplete(session.user)})}catch(error){console.warn('Could not restore auth session:',error)}}entryExperience.classList.remove('entry-hidden');entryExperience.removeAttribute('aria-hidden')}
+async function initializeEntryGate(){
+ if(!entryExperience)return;
+ document.body.classList.add('entry-locked');
+ if(authClient){
+  try{
+   authClient.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_IN'&&session?.user)void entryComplete(session.user);
+    if(event==='SIGNED_OUT')entryAuthUserId=null;
+   });
+   const {data,error}=await authClient.auth.getSession();
+   if(error)throw error;
+   if(data?.session?.user){await entryComplete(data.session.user);return}
+  }catch(error){console.warn('Could not restore auth session:',error)}
+ }
+ entryExperience.classList.remove('entry-hidden');entryExperience.removeAttribute('aria-hidden');
+}
 initializeEntryGate();
 $('#liveClose')?.addEventListener('click',()=>$('#liveDialog')?.close());
 const themeSelect=$('#themeSelect');const THEME_PALETTES={'#8cff38':['#8cff38','#07100b','#101d15','#14251a','#294331'],'#39d5ff':['#39d5ff','#071018','#101b25','#142532','#294554'],'#c58cff':['#c58cff','#10091a','#1b1225','#251832','#49345f'],'#ff6384':['#ff6384','#18090e','#251018','#321621','#633344'],'#ffb347':['#ffb347','#171006','#24190d','#302111','#5b4325']};function applyTheme(accent){let t=THEME_PALETTES[accent]||THEME_PALETTES['#8cff38'];['--green','--bg','--panel','--panel2','--line'].forEach((k,i)=>document.documentElement.style.setProperty(k,t[i]));document.querySelector('meta[name=theme-color]')?.setAttribute('content',t[1]);themeSelect.value=accent}const savedTheme=localStorage.getItem('cartioonTheme');applyTheme(savedTheme||'#8cff38');themeSelect.onchange=()=>{applyTheme(themeSelect.value);save('cartioonTheme',themeSelect.value);notify('تم تغيير ألوان الموقع وحفظ اختيارك 🎨')};
