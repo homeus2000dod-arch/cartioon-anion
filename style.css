@@ -402,3 +402,11 @@ body.entry-locked{overflow:hidden}
  .topbar>.main-nav a{min-height:35px;padding:5px 8px;font-size:11px}
  .topbar>.main-nav .nav-symbol{width:20px;height:20px;flex-basis:20px;font-size:13px}
 }
+
+/* Space Journey: Poki-like embedded game view */
+.game-detail-page:has(.space-journey-frame) .poki-layout{grid-template-columns:minmax(0,1fr)}
+.game-detail-page:has(.space-journey-frame) .poki-aside{display:none}
+.game-detail-page:has(.space-journey-frame) .poki-main{width:100%}
+.space-journey-frame{display:block;width:100%;height:min(78vh,900px);min-height:520px;border:0;background:#020611}
+.space-journey-open{display:inline-flex;align-items:center;gap:8px;margin-inline-start:8px}
+@media(max-width:700px){.space-journey-frame{height:72vh;min-height:430px}}
