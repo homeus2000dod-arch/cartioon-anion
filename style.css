@@ -637,3 +637,18 @@ body.entry-locked{overflow:hidden}
 .game-detail-page:has(.space-journey-frame) .comments-panel textarea{
   background:#07100b!important;color:#eef7ee!important;border-color:#34533b!important;
 }
+
+/* CARTIOON ANION branded media player controls */
+.ca-player{position:relative;width:100%;height:100%;min-height:240px;background:#020806;overflow:hidden;color:#eff8ed;font-family:system-ui,sans-serif}
+.ca-player .uploaded-video,.ca-player .uploaded-embed{display:block;width:100%;height:100%;min-height:240px;border:0;background:#000;object-fit:contain}
+.ca-player .ca-controls{position:absolute;left:0;right:0;bottom:0;z-index:4;display:flex;align-items:center;gap:10px;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(2,10,6,.96));opacity:.96}
+.ca-controls button{flex:0 0 38px;width:38px;height:34px;border:1px solid #6e9c54;border-radius:10px;background:#102519;color:#c6f28c;font-size:17px;cursor:pointer}
+.ca-controls button:hover{background:#1b3b25;border-color:#a4df70}
+.ca-controls span{font-size:12px;font-variant-numeric:tabular-nums;color:#e8f4e2;white-space:nowrap}
+.ca-controls input[type=range]{flex:1;min-width:30px;accent-color:#a4df70;cursor:pointer}
+.ca-brand-note{position:absolute;top:10px;right:12px;padding:5px 9px;border:1px solid #52794a;border-radius:8px;background:#06150dcc;color:#c5e8b1;font-size:10px;pointer-events:none}
+.ca-youtube-player .ca-yt-controls{bottom:0}
+.ca-youtube-player .uploaded-embed{height:calc(100% - 0px)}
+.ca-player:fullscreen{width:100vw;height:100vh;min-height:0}
+.ca-player:fullscreen .uploaded-video,.ca-player:fullscreen .uploaded-embed{height:100vh;min-height:0}
+@media(max-width:600px){.ca-player .ca-controls{gap:6px;padding:24px 8px 9px}.ca-controls button{flex-basis:34px;width:34px;height:32px}.ca-controls span{font-size:10px}}
