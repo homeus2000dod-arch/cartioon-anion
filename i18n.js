@@ -244,7 +244,9 @@
       main.parentNode.insertBefore(notice, main);
     }
     notice.hidden = false;
-    notice.innerHTML = copy;
+    // Avoid rewriting identical markup: the body MutationObserver watches childList.
+    // Replacing this HTML on every observer callback creates an infinite update loop.
+    if (notice.innerHTML !== copy) notice.innerHTML = copy;
   }
 
   function setLanguage(lang) {
