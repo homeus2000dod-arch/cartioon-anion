@@ -22,7 +22,16 @@ const BASE=[
 ,
 {id:'bbb-open',title:'Big Buck Bunny — الأرنب الكبير',type:'movie',description:'فيلم رسوم متحركة قصير من Blender Foundation (2008). مرخّص CC BY 3.0؛ احتفظ ببيانات النسب والاعتمادات الأصلية.',url:'https://www.youtube.com/watch?v=YE7VzlLtp-4'},
 {id:'sintel-open',title:'Sintel — سينتل',type:'movie',description:'فيلم فانتازيا ورسوم متحركة قصير من Blender Foundation (2010). مرخّص CC BY 3.0؛ احتفظ بالاعتمادات.',url:'https://www.youtube.com/watch?v=eRsGyueVLvQ'},
-{id:'tears-steel-open',title:'Tears of Steel — دموع من فولاذ',type:'movie',description:'فيلم خيال علمي قصير من Blender Foundation (2012). مرخّص CC BY 3.0؛ احتفظ بشريط الاعتمادات.',url:'https://www.youtube.com/watch?v=R6MlUcmOul8'}
+{id:'tears-steel-open',title:'Tears of Steel — دموع من فولاذ',type:'movie',description:'فيلم خيال علمي قصير من Blender Foundation (2012). مرخّص CC BY 3.0؛ احتفظ بشريط الاعتمادات.',url:'https://www.youtube.com/watch?v=R6MlUcmOul8'},
+{id:'elephants-dream-open',title:'Elephants Dream — حلم الفيلة',type:'movie',description:'فيلم رسوم متحركة تجريبي من Blender Open Movies (2006). راجع صفحة المشروع وملف الترخيص والاعتمادات قبل إعادة الاستخدام.',url:'https://video.blender.org/videos/embed/rhMeBiBURa2KgsAfkC6kda',sourcePage:'https://studio.blender.org/films/elephants-dream/'},
+{id:'spring-open',title:'Spring — الربيع',type:'movie',description:'فيلم خيالي قصير من Blender Animation Studio (2019)، بلا حوار تقريباً.',url:'https://video.blender.org/static/webseed/3d95fb3d-c866-42c8-9db1-fe82f48ccb95-720.mp4',sourcePage:'https://www.blender.org/press/spring-open-movie/'},
+{id:'cosmos-open',title:'Cosmos Laundromat — مغسلة الكون',type:'movie',description:'فيلم خيال علمي قصير من سلسلة Blender Open Movies (2015).',url:'https://video.blender.org/videos/embed/wfW3bDTkUhQKRnEfT9Wpeq',sourcePage:'https://studio.blender.org/films/cosmos-laundromat/'},
+{id:'glass-half-open',title:'Glass Half — نصف ممتلئ',type:'cartoon',description:'فيلم كرتوني قصير من Blender Open Movies (2015).',url:'https://video.blender.org/videos/embed/dnayqfMS4PAE9pSZ3kyVUb',sourcePage:'https://studio.blender.org/films/glass-half/'},
+{id:'daily-dweebs-open',title:'The Daily Dweebs — يوميات دويبز',type:'cartoon',description:'فيلم كرتوني قصير من Blender Open Movies (2017).',url:'https://video.blender.org/videos/embed/8f83d84e28d288d0bf21c8cae5ae5c6f9f0f7217',sourcePage:'https://studio.blender.org/films/the-daily-dweebs/'},
+{id:'caminandes-2',title:'Caminandes 2: Gran Dillama — مغامرات اللاما 2',type:'series',description:'حلقة من سلسلة Caminandes الكرتونية القصيرة من Blender Open Movies.',url:'https://video.blender.org/static/webseed/fb70d459-48d2-4db5-adba-813c84f9200a-720.mp4',sourcePage:'https://studio.blender.org/films/caminandes/'},
+{id:'caminandes-3',title:'Caminandes 3: Llamigos — مغامرات اللاما 3',type:'series',description:'حلقة أخرى من سلسلة Caminandes الكرتونية القصيرة من Blender Open Movies.',url:'https://video.blender.org/static/webseed/23f3ef79-15dc-44c5-aa45-cf92e78a4509-720.mp4',sourcePage:'https://studio.blender.org/films/caminandes/'},
+{id:'agent-327-open',title:'Agent 327: Operation Barbershop — العميل 327',type:'cartoon',description:'فيلم رسوم متحركة كوميدي قصير من Blender Open Movies.',url:'https://video.blender.org/static/webseed/264ff760-803e-430e-8d81-15648e904183-720.mp4',sourcePage:'https://studio.blender.org/films/agent-327/'}
+
 ];
 const GAME_CATEGORIES=[['ألعاب الأكشن','⚔️'],['ألعاب البنات','💅'],['ألعاب ثنائية','👥'],['ألعاب جماعية','🌐'],['ألعاب رياضة','⚽'],['ألعاب استيكمان','🏃'],['ألعاب حماسة','🔥'],['ألعاب حاسوب','🖥️'],['ألعاب هاتف','📱'],['ألغاز','🧩'],['مغامرات','🗺️'],['سباقات','🏎️'],['ألعاب 3D','🧊'],['ألعاب حضارية','🏛️'],['ألعاب خفيفة','✨']];
 const GAME_PLATFORMS=[['حاسوب','🖥️'],['هاتف','📱'],['متصفح','🌍'],['PlayStation','🎮'],['Xbox','🟩'],['Nintendo','🟥']];
@@ -32,7 +41,13 @@ const GAMES=[{id:'memory',title:'تحدي الذاكرة',desc:'لعبة مطا�
 {id:'dawn-bird',title:'طائر الفجر',desc:'ساعد الطائر على التحليق بين الأعمدة.',icon:'🐦',iconImage:'assets/games/dawn-bird.svg',category:'ألعاب خفيفة',platform:'متصفح',url:'games/dawn-bird.html',ready:true},
 {id:'dream-tower',title:'برج الأحلام',desc:'ضع الطوابق بدقة وابنِ أعلى برج ممكن.',icon:'🏗️',iconImage:'assets/games/dream-tower.svg',category:'ألغاز',platform:'متصفح',url:'games/dream-tower.html',ready:true},
 {id:'emerald-snake',title:'أفعى الزمرد',desc:'اجمع الجواهر وطوّل الأفعى دون الاصطدام بنفسها.',icon:'🐍',iconImage:'assets/games/emerald-snake.svg',category:'ألغاز',platform:'متصفح',url:'games/emerald-snake.html',ready:true},
-{id:'crystal-breaker',title:'محطم الكريستال',desc:'اكسر البلورات وارتد بالكرة نحو الأهداف.',icon:'💎',iconImage:'assets/games/crystal-breaker.svg',category:'ألعاب خفيفة',platform:'متصفح',url:'games/crystal-breaker.html',ready:true}
+{id:'crystal-breaker',title:'محطم الكريستال',desc:'اكسر البلورات وارتد بالكرة نحو الأهداف.',icon:'💎',iconImage:'assets/games/crystal-breaker.svg',category:'ألعاب خفيفة',platform:'متصفح',url:'games/crystal-breaker.html',ready:true},
+{id:'star-hawks',title:'صقور الفضاء',desc:'لعبة فضائية خفيفة — تحرك وأطلق النبضات الضوئية.',icon:'🚀',iconImage:'assets/games/star-hawks.svg',category:'مغامرات',platform:'متصفح',url:'games/star-hawks.html',ready:true},
+{id:'star-catcher',title:'صائد النجوم',desc:'اجمع النجوم المضيئة.',icon:'⭐',iconImage:'assets/games/star-catcher.svg',category:'ألعاب خفيفة',platform:'متصفح',url:'games/star-catcher.html',ready:true},
+{id:'lightning-duel',title:'مبارزة البرق',desc:'مبارزة تنافسية للاعبين على جهاز واحد.',icon:'⚡',iconImage:'assets/games/lightning-duel.svg',category:'ألعاب ثنائية',platform:'متصفح',url:'games/lightning-duel.html',ready:true},
+{id:'light-war',title:'حرب الأضواء',desc:'تحدي مسارات للاعبين اثنين.',icon:'✨',iconImage:'assets/games/light-war.svg',category:'ألعاب ثنائية',platform:'متصفح',url:'games/light-war.html',ready:true},
+{id:'giants-arena',title:'حلبة العمالقة',desc:'مواجهة دفع وتوازن للاعبين اثنين.',icon:'🏟️',iconImage:'assets/games/giants-arena.svg',category:'ألعاب ثنائية',platform:'متصفح',url:'games/giants-arena.html',ready:true}
+
 ];
 const $=s=>document.querySelector(s);
 let comments=[];try{comments=JSON.parse(localStorage.getItem('cartioonComments')||'[]')}catch{};
