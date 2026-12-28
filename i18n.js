@@ -275,11 +275,28 @@
     ensureSwitcher();
     setLanguage(saved);
     const observer = new MutationObserver(records => {
+      let appChanged = false;
       records.forEach(record => {
-        record.addedNodes.forEach(node => translateTree(node));
-        if (record.type === 'attributes') translateElement(record.target);
+        const target = record.target.nodeType === Node.ELEMENT_NODE
+          ? record.target
+          : record.target.parentElement;
+        // The notice is maintained by updateNotice itself. Ignore its subtree,
+        // otherwise translation mutations can feed back into the observer.
+        if (target && target.closest && target.closest('#caGlobalNotice')) return;
+        if (record.type === 'childList') {
+          record.addedNodes.forEach(node => {
+            if (node.nodeType === Node.ELEMENT_NODE &&
+                (node.id === 'caGlobalNotice' || (node.closest && node.closest('#caGlobalNotice')))) return;
+            translateTree(node);
+          });
+          appChanged = true;
+        }
+        if (record.type === 'attributes') {
+          translateElement(record.target);
+          appChanged = true;
+        }
       });
-      updateNotice();
+      if (appChanged) updateNotice();
     });
     observer.observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['placeholder','title','aria-label'] });
     window.addEventListener('hashchange', updateNotice);
