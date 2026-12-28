@@ -26,7 +26,8 @@ const GAME_PLATFORMS=[['حاسوب','🖥️'],['متصفح','🌍']];
 const GAMES=[
 {id:'space-journey',title:'رحلة عبر الكون 3D',desc:'استكشف المجرات والكواكب، تنقّل بين المناظير، واكتشف عوالم الفضاء في تجربة ثلاثية الأبعاد.',icon:'',category:'مغامرات',platform:'حاسوب',url:'https://homeus2000dod-arch.github.io/cartioon-anion/space-journey-3d.html',ready:true},
 {id:'wrunner',title:'Wrunner',desc:'لعبة جري ثلاثية الأبعاد من MentoGames؛ تفادَ العوائق واستمر في الجري.',icon:'🏃',category:'ألعاب 3D',platform:'متصفح',url:'https://mentogames.com/embed/wrunner',ready:true,mentoCredit:true,mentoGameUrl:'https://mentogames.com/game/wrunner',frameWidth:720,frameHeight:1284},
-{id:'mento-nightline',title:'Mento Nightline',desc:'لعبة متصفح من MentoGames؛ استمتع بتجربة Nightline مباشرة داخل AniOn.',icon:'🌙',category:'ألعاب 3D',platform:'متصفح',url:'https://mentogames.com/embed/mento-nightline',ready:true,mentoCredit:true,mentoGameUrl:'https://mentogames.com/game/mento-nightline',frameWidth:720,frameHeight:489}
+{id:'mento-nightline',title:'Mento Nightline',desc:'لعبة متصفح من MentoGames؛ استمتع بتجربة Nightline مباشرة داخل AniOn.',icon:'🌙',category:'ألعاب 3D',platform:'متصفح',url:'https://mentogames.com/embed/mento-nightline',ready:true,mentoCredit:true,mentoGameUrl:'https://mentogames.com/game/mento-nightline',frameWidth:720,frameHeight:489},
+{id:'powder-rush',title:'Powder Rush',desc:'لعبة متصفح من MentoGames؛ تحدَّ مهاراتك في Powder Rush.',icon:'❄️',category:'ألعاب 3D',platform:'متصفح',url:'https://mentogames.com/embed/powder-rush',ready:true,mentoCredit:true,mentoGameUrl:'https://mentogames.com/game/powder-rush',frameWidth:720,frameHeight:1164}
 ];
 const $=s=>document.querySelector(s);
 let comments=[];try{comments=JSON.parse(localStorage.getItem('cartioonComments')||'[]')}catch{};
