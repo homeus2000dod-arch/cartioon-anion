@@ -663,3 +663,8 @@ body.entry-locked{overflow:hidden}
 /* PlayKovo landscape embed: preserve the supplied 16:9 game viewport. */
 .poki-screen:has(iframe[src*="playkovo.com"]){position:relative;display:block;overflow:hidden;aspect-ratio:16/9;min-height:0;height:auto;padding:0;background:#000;}
 .poki-screen:has(iframe[src*="playkovo.com"]) .poki-iframe{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0;border:0;background:#000;}
+
+
+/* Sky Parkour 3D: responsive PlayKovo landscape viewport. */
+.poki-screen:has(iframe[src*="sky-parkour-3d"]){position:relative;display:block;overflow:hidden;aspect-ratio:16/9;min-height:0;height:auto;padding:0;background:#000;}
+.poki-screen:has(iframe[src*="sky-parkour-3d"]) .poki-iframe{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;margin:0;border:0;background:#000;}
