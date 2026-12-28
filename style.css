@@ -658,3 +658,8 @@ body.entry-locked{overflow:hidden}
 .ca-player:fullscreen{width:100vw;height:100vh;min-height:0}
 .ca-player:fullscreen .uploaded-video,.ca-player:fullscreen .uploaded-embed{height:100vh;min-height:0}
 @media(max-width:600px){.ca-player .ca-controls{gap:6px;padding:24px 8px 9px}.ca-controls button{flex-basis:34px;width:34px;height:32px}.ca-controls span{font-size:10px}}
+
+
+/* PlayKovo landscape embed: preserve the supplied 16:9 game viewport. */
+.poki-screen:has(iframe[src*="playkovo.com"]){position:relative;display:block;overflow:hidden;aspect-ratio:16/9;min-height:0;height:auto;padding:0;background:#000;}
+.poki-screen:has(iframe[src*="playkovo.com"]) .poki-iframe{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;aspect-ratio:auto;margin:0;border:0;background:#000;}
