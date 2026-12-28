@@ -1,5 +1,5 @@
-const CACHE='cartioon-anion-v13';
-const FILES=['./','./index.html','./style.css','./app.js','./archive-bag.js','./sw.js','./favicon.ico','./favicon.png','./manifest.webmanifest','./assets/cartioon-anion-logo-animated.webp'];
+const CACHE='cartioon-anion-v14';
+const FILES=['./','./index.html','./style.css','./app.js','./archive-bag.js','./sw.js','./favicon.ico','./favicon.png','./manifest.webmanifest','./assets/cartioon-anion-logo-animated.webp','./i18n.js','./engine.js','./games/star-hawks.html','./games/star-catcher.html','./games/lightning-duel.html','./games/light-war.html','./games/giants-arena.html','./assets/space-game-icon.svg','./assets/games/star-hawks.svg','./assets/games/star-catcher.svg','./assets/games/lightning-duel.svg','./assets/games/light-war.svg','./assets/games/giants-arena.svg'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
 self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
