@@ -6,9 +6,36 @@
   const STORAGE_KEY = 'cartioon-language-v1';
   const LANGS = {
     ar: { label: 'العربية', dir: 'rtl' },
-    en: { label: 'English', dir: 'ltr' },
-    ja: { label: '日本語', dir: 'ltr' },
-    fr: { label: 'Français', dir: 'ltr' }
+    en: {
+      'سائق النيون':'Neon Driver',
+      'نفق المجرة':'Galaxy Tunnel',
+      'طائر الفجر':'Dawn Bird',
+      'برج الأحلام':'Dream Tower',
+      'أفعى الزمرد':'Emerald Snake',
+      'محطم الكريستال':'Crystal Breaker',
+      'Big Buck Bunny — الأرنب الكبير':'Big Buck Bunny',
+      'Sintel — سينتل':'Sintel',
+      'Tears of Steel — دموع من فولاذ':'Tears of Steel', label: 'English', dir: 'ltr' },
+    ja: {
+      'سائق النيون':'ネオン・ドライバー',
+      'نفق المجرة':'ギャラクシートンネル',
+      'طائر الفجر':'夜明けの鳥',
+      'برج الأحلام':'夢の塔',
+      'أفعى الزمرد':'エメラルドスネーク',
+      'محطم الكريستال':'クリスタルブレイカー',
+      'Big Buck Bunny — الأرنب الكبير':'ビッグ・バック・バニー',
+      'Sintel — سينتل':'シンテル',
+      'Tears of Steel — دموع من فولاذ':'ティアーズ・オブ・スティール', label: '日本語', dir: 'ltr' },
+    fr: {
+      'سائق النيون':'Pilote Néon',
+      'نفق المجرة':'Tunnel Galactique',
+      'طائر الفجر':'Oiseau de l’aube',
+      'برج الأحلام':'Tour des rêves',
+      'أفعى الزمرد':'Serpent d’émeraude',
+      'محطم الكريستال':'Briseur de cristaux',
+      'Big Buck Bunny — الأرنب الكبير':'Big Buck Bunny',
+      'Sintel — سينتل':'Sintel',
+      'Tears of Steel — دموع من فولاذ':'Tears of Steel', label: 'Français', dir: 'ltr' }
   };
   const T = {
     en: {
