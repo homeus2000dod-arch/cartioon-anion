@@ -19,17 +19,7 @@ const BASE=[
 {id:'spiderverse',title:'Spider-Man: Into the Spider-Verse',type:'movie',description:'فيلم رسوم متحركة عن عوالم سبايدرمان.'},
 {id:'walle',title:'WALL·E — وال إي',type:'movie',description:'مغامرة خيال علمي في مستقبل بعيد.'},
 {id:'howl',title:'Howl’s Moving Castle — قلعة هاول',type:'movie',description:'فيلم أنمي خيالي من استوديو غيبلي.'}
-,
-{id:'bbb-open',title:'Big Buck Bunny — الأرنب الكبير',type:'movie',description:'فيلم رسوم متحركة قصير من Blender Open Movies (2008). صفحة المشروع الرسمية تعرض الفيلم وبيانات الترخيص.',url:'https://www.youtube.com/watch?v=YE7VzlLtp-4',sourcePage:'https://studio.blender.org/projects/big-buck-bunny/' },
-{id:'sintel-open',title:'Sintel — سينتل',type:'movie',description:'فيلم فانتازيا ورسوم متحركة قصير من Blender Open Movies (2010). شاهد من صفحة المشروع الرسمية.',url:'https://www.youtube.com/watch?v=eRsGyueVLvQ',sourcePage:'https://studio.blender.org/projects/sintel/' },
-{id:'tears-steel-open',title:'Tears of Steel — دموع من فولاذ',type:'movie',description:'فيلم خيال علمي قصير من Blender Open Movies (2012). شاهد من صفحة المشروع الرسمية.',url:'https://www.youtube.com/watch?v=R6MlUcmOul8',sourcePage:'https://studio.blender.org/projects/tears-of-steel/' },
-{id:'elephants-dream-open',title:'Elephants Dream — حلم الفيلة',type:'movie',description:'أحد أوائل أفلام Blender المفتوحة (2006). صفحة المشروع تعرض الفيلم وتفاصيله.',sourcePage:'https://studio.blender.org/projects/elephants-dream/' },
-{id:'spring-open',title:'Spring — الربيع',type:'movie',description:'فيلم خيالي قصير من Blender Animation Studio (2019)، بلا حوار تقريباً.',url:'https://www.youtube.com/watch?v=WhWc3b3KhnY',sourcePage:'https://studio.blender.org/films/spring/' },
-{id:'cosmos-open',title:'Cosmos Laundromat: First Cycle — مغسلة الكون',type:'movie',description:'فيلم خيال علمي قصير من Blender Open Movies (2015)، متاح للمشاهدة من صفحة المشروع.',url:'https://www.youtube.com/watch?v=Y-rmzh0PI3c',sourcePage:'https://studio.blender.org/projects/cosmos-laundromat/' },
-{id:'glass-half-open',title:'Glass Half — نصف ممتلئ',type:'cartoon',description:'فيلم كرتوني قصير من Blender Open Movies (2015).',url:'https://www.youtube.com/watch?v=lqiN98z6Dak',sourcePage:'https://studio.blender.org/projects/glass-half/' },
-{id:'caminandes-2',title:'Caminandes: Gran Dillama — مغامرات اللاما 2',type:'series',description:'حلقة من سلسلة Caminandes الكرتونية القصيرة من Blender Open Movies (2013).',url:'https://www.youtube.com/watch?v=Z4C82eyhwgU',sourcePage:'https://studio.blender.org/films/caminandes/' },
-{id:'caminandes-3',title:'Caminandes: Llamigos — مغامرات اللاما 3',type:'series',description:'حلقة من سلسلة Caminandes الكرتونية القصيرة من Blender Open Movies (2016).',url:'https://www.youtube.com/watch?v=SkVqJ1SGeL0',sourcePage:'https://studio.blender.org/films/caminandes/' },
-{id:'agent-327-open',title:'Agent 327: Operation Barbershop — الإعلان القصير للعميل 327',type:'cartoon',description:'إعلان قصير مدته نحو 3 دقائق لفيلم رسوم متحركة قيد التطوير، وليس فيلماً طويلاً. منشور بترخيص CC BY-ND؛ يجب نسب العمل وعدم توزيع نسخ معدّلة.',url:'https://www.youtube.com/watch?v=mN0zPOpADL4',sourcePage:'https://studio.blender.org/projects/agent-327/' }
+
 ];
 const GAME_CATEGORIES=[['ألعاب الأكشن','⚔️'],['ألعاب البنات','💅'],['ألعاب ثنائية','👥'],['ألعاب جماعية','🌐'],['ألعاب رياضة','⚽'],['ألعاب استيكمان','🏃'],['ألعاب حماسة','🔥'],['ألعاب حاسوب','🖥️'],['ألعاب هاتف','📱'],['ألغاز','🧩'],['مغامرات','🗺️'],['سباقات','🏎️'],['ألعاب 3D','🧊'],['ألعاب حضارية','🏛️'],['ألعاب خفيفة','✨']];
 const GAME_PLATFORMS=[['حاسوب','🖥️'],['هاتف','📱'],['متصفح','🌍'],['PlayStation','🎮'],['Xbox','🟩'],['Nintendo','🟥']];
