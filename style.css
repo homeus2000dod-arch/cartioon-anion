@@ -678,3 +678,15 @@ body.entry-locked{overflow:hidden}
 .playkovo-start-shade{position:absolute;inset:0;background:linear-gradient(0deg,#020604d9,#02060425 55%,#02060455)}
 .playkovo-start-label{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border:1px solid #a6e76b;border-radius:12px;background:#102519ed;color:#d8f6b4;font-weight:900;font-size:18px;box-shadow:0 8px 28px #0009}
 .playkovo-start:hover .playkovo-start-label{background:#1b3b25;transform:scale(1.04)}
+
+/* Share and embed controls for every AniOn game */
+.game-share-panel{margin:12px 0 18px;padding:16px;border:1px solid rgba(166,205,170,.25);border-radius:16px;background:rgba(10,29,22,.92);display:grid;gap:10px;color:#eaf5e9}
+.game-share-panel[hidden]{display:none}
+.game-share-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.game-share-panel label{font-size:.9rem;color:#b9d7c0}
+.game-share-copy{display:flex;gap:8px;flex-wrap:wrap}
+.game-share-panel input,.game-share-panel textarea{width:100%;min-width:0;padding:10px 12px;border-radius:10px;border:1px solid rgba(190,220,190,.24);background:#07150f;color:#eaf5e9;font:inherit}
+.game-share-copy input{flex:1}
+.game-share-panel textarea{resize:vertical;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.82rem}
+.game-share-panel small{color:#a9c0ad;line-height:1.7}
+@media(max-width:600px){.game-share-copy{display:grid}.game-share-copy button{width:100%}.game-share-panel{padding:12px}}
