@@ -715,3 +715,21 @@ body.entry-locked{overflow:hidden}
 /* Slightly smaller AniOn game tiles on desktop; mobile sizing stays comfortable. */
 @media(min-width:1051px){.game-grid{grid-template-columns:repeat(5,minmax(0,1fr));gap:11px}.game-card{border-radius:11px}}
 @media(min-width:761px) and (max-width:1050px){.game-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}}
+
+
+/* Official Cartoon Network game collection */
+.cn-games-section{margin:0 0 28px;padding:20px;background:linear-gradient(135deg,#14271a,#0b1710 72%);border:1px solid #385b36;border-radius:18px;box-shadow:0 16px 38px #0004}
+.cn-games-heading{margin-bottom:15px}.cn-games-heading h2{font-size:23px;margin:4px 0}.cn-games-heading p{margin:0;color:var(--muted);font-size:12px;line-height:1.9}
+.cn-game-card{display:grid;grid-template-columns:minmax(150px,.65fr) minmax(0,1.5fr);gap:20px;align-items:center;padding:15px;border:1px solid #416a3d;border-radius:14px;background:#0a140e}
+.cn-game-art{min-height:190px;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;border-radius:11px;background:radial-gradient(circle at 50% 35%,#ffdc65 0,#e99525 27%,#713b1b 67%,#172318 100%);color:#fff;text-align:center;text-shadow:0 3px 12px #241308}
+.cn-game-art:before,.cn-game-art:after{content:"";position:absolute;width:170px;height:170px;border:1px solid #fff6;border-radius:50%;transform:rotate(-28deg) scaleY(.42)}
+.cn-game-art:after{transform:rotate(55deg) scaleY(.42)}
+.cn-game-orbit{position:absolute;width:90%;height:70%;border:1px solid #fff7;border-radius:50%;transform:rotate(18deg)}
+.cn-game-ball{font-size:40px;z-index:1;filter:drop-shadow(0 4px 8px #321)}
+.cn-game-art strong{font-size:31px;line-height:.85;letter-spacing:2px;z-index:1}
+.cn-game-art small{font-size:9px;letter-spacing:2px;margin-top:12px;z-index:1}
+.cn-game-info{min-width:0}.cn-game-tag{display:inline-block;padding:4px 9px;border:1px solid #527c43;border-radius:20px;color:#c8ff9b;font-size:10px}
+.cn-game-info h3{font-size:20px;margin:9px 0 5px}.cn-game-info p{font-size:12px;line-height:1.9;color:#c0d0c1;margin:0 0 13px}
+.cn-game-links{display:flex;gap:9px;flex-wrap:wrap}.cn-game-links a{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:9px;background:#a7f05d;color:#10200d;text-decoration:none;font-size:11px;font-weight:900;transition:transform .2s,filter .2s}.cn-game-links a:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.cn-game-note{display:block;color:#93a996;font-size:10px;margin-top:10px;line-height:1.7}
+@media(max-width:650px){.cn-games-section{padding:14px}.cn-game-card{grid-template-columns:1fr;gap:13px}.cn-game-art{min-height:150px}.cn-game-info h3{font-size:18px}}
