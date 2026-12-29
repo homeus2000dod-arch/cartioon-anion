@@ -248,7 +248,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
    const existing=GAMES.find(item=>item.id===slug||item.id===game.id||item.slug===slug||item.url===embed||item.url===game.url);
    const thumb=game.thumbnailUrl||game.iconUrl||game.iconImage||'';
    const cover=game.coverUrl||game.coverImage||'';
-   const validAsset=value=>{try{const u=new URL(value);return u.protocol==='https:'&&u.hostname==='assets.playkovo.com'?value:''}catch{return ''}};
+   const validAsset=value=>{try{const u=new URL(value);return u.protocol==='https:'&&['assets.playkovo.com','www.madkidgames.com','madkidgames.com'].includes(u.hostname)?value:''}catch{return ''}};
    if(existing){
     const image=validAsset(thumb),banner=validAsset(cover);
     if(image){existing.iconImage=image;artworkUpdated++}
@@ -257,7 +257,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
     if(game.height)existing.frameHeight=game.height;
    }else if(slug&&embed){
     const image=validAsset(thumb),banner=validAsset(cover);
-    GAMES.push({id:slug,title:game.title||game.gameName||slug,desc:game.shortDescription||game.description||'',icon:'',iconImage:image,coverImage:banner,category:game.category||'ألعاب خفيفة',platform:'متصفح',url:embed,tags:game.tags||[],ready:true,provider:'playkovo',frameWidth:game.width||960,frameHeight:game.height||540});
+    GAMES.push({id:slug,title:game.title||game.gameName||slug,desc:game.desc||game.shortDescription||game.description||'',icon:'',iconImage:image,coverImage:banner,category:game.category||'ألعاب خفيفة',platform:'متصفح',url:embed,tags:game.tags||[],ready:true,provider:game.provider||'playkovo',frameWidth:game.width||960,frameHeight:game.height||540});
     added++;
    }
   }
