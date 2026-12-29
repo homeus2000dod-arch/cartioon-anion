@@ -267,7 +267,7 @@ function gamesPage(){app.innerHTML=`<div class="page"><div class="page-toolbar">
  try{
   const u=new URL(g.url);
   const img=u.searchParams.get('img');
-  if(img&&/(^|\\.)kiz10\\.com$/i.test(u.hostname)){
+  if(img&&/(^|\.)kiz10\.com$/i.test(u.hostname)){
    return 'https://kiz10.com/upload/thumbnails/'+img.split('/').map(encodeURIComponent).join('/');
   }
  }catch(_){}
