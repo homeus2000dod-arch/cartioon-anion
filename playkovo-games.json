@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 188,
+  "eligibleGames": 189,
   "games": [
     {
       "id": "lunar-post",
@@ -3304,6 +3304,20 @@
       "provider": "madkidgames",
       "ready": true,
       "tags": "2d,stickman,stickman-party,minigames,mini-games,stick-man,party-stickman,stickman-234,multiplayer"
+    },
+    {
+      "id": "ultimate-car-driving-simulator",
+      "title": "Ultimate Car Driving Simulator",
+      "desc": "محاكي قيادة سيارات ثلاثي الأبعاد يتيح التجول والقيادة في بيئة افتراضية.",
+      "category": "محاكاة",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/ultimate-car-driving-simulator",
+      "embed": "https://www.madkidgames.com/full/ultimate-car-driving-simulator",
+      "coverImage": "https://www.madkidgames.com/games/ultimate-car-driving-simulator/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/ultimate-car-driving-simulator/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "3d,car,racing,car-race,simulator,race,ultimate-car,car-driving,driving-sim"
     }
   ]
 }
