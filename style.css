@@ -733,3 +733,64 @@ body.entry-locked{overflow:hidden}
 .cn-game-links{display:flex;gap:9px;flex-wrap:wrap}.cn-game-links a{display:inline-flex;gap:8px;align-items:center;padding:8px 13px;border-radius:9px;background:#a7f05d;color:#10200d;text-decoration:none;font-size:11px;font-weight:900;transition:transform .2s,filter .2s}.cn-game-links a:hover{transform:translateY(-2px);filter:brightness(1.08)}
 .cn-game-note{display:block;color:#93a996;font-size:10px;margin-top:10px;line-height:1.7}
 @media(max-width:650px){.cn-games-section{padding:14px}.cn-game-card{grid-template-columns:1fr;gap:13px}.cn-game-art{min-height:150px}.cn-game-info h3{font-size:18px}}
+
+
+/* Responsive layout repair — CARTIOON */
+html,body{max-width:100%;overflow-x:hidden}
+img,video,iframe{max-width:100%}
+.topbar{min-width:0}
+.brand img{display:block;width:clamp(76px,10vw,120px);height:auto;max-height:68px;object-fit:contain}
+.header-actions{min-width:0;flex-wrap:wrap;align-items:center}
+.header-actions>*{min-width:0}
+.game-grid{grid-template-columns:repeat(auto-fit,minmax(155px,1fr))}
+.game-card{min-width:0}
+.game-art{position:relative;overflow:hidden}
+.game-art img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}
+.game-frame-wrap,.game-player,.game-embed,.game-screen{width:100%;max-width:100%;min-width:0}
+.game-frame-wrap iframe,.game-player iframe,.game-embed iframe,.game-screen iframe{display:block;width:100%;height:100%;min-height:clamp(240px,62vw,560px);border:0}
+@media(max-width:760px){
+ .topbar{position:relative;padding:9px 12px;gap:8px;justify-content:space-between}
+ .brand{flex:0 0 auto}
+ .brand img{width:82px;max-height:54px}
+ .main-nav{order:3;flex:0 0 100%;width:100%;margin:0;gap:7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;scrollbar-width:thin;padding:7px 2px}
+ .main-nav a{flex:0 0 auto;padding:7px 9px;font-size:12px}
+ .header-actions{order:2;flex:1 1 auto;justify-content:flex-end;gap:6px}
+ .header-actions .outline{padding:7px 8px;font-size:10px}
+ .theme-control{padding:5px 6px}
+ .theme-control .theme-label{display:none}
+ .theme-control select{max-width:78px}
+ .hero{padding:42px 18px 38px;min-height:280px}
+ .section{padding:25px 14px 38px}
+ .section-head{align-items:flex-start;flex-direction:column}
+ .poster-grid{padding:0 12px 38px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+ .category-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .game-grid{padding:0 12px 28px;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+ .game-info{padding:8px}
+ .game-info h3{font-size:12px;line-height:1.55}
+ .game-info p{font-size:10px;line-height:1.65}
+ .page-toolbar,.tools-row{padding-inline:12px}
+ .page-title{padding-inline:14px}
+ .detail-top{padding-inline:14px;gap:12px}
+ .detail-cover{width:92px}
+ .watch-layout{padding-inline:12px;gap:10px}
+ .player-screen{min-height:0;aspect-ratio:16/9}
+ .player-screen iframe{width:100%;height:100%;min-height:0}
+ .smart-strip{margin-inline:12px;padding:13px}
+ footer{padding:16px 13px;flex-wrap:wrap}
+}
+@media(max-width:420px){
+ .header-actions{gap:4px}
+ .header-actions .outline{font-size:9px;padding:6px}
+ .login-open-btn{font-size:0!important}
+ .login-open-btn::after{content:'دخول';font-size:10px}
+ .poster-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero h1{font-size:29px}
+ .section-head h2{font-size:19px}
+ .page-title h1{font-size:26px}
+ .detail-top{flex-wrap:wrap}
+ .detail-actions{width:100%}
+ .detail-actions button,.detail-actions a{flex:1 1 auto}
+ .episode-list{grid-template-columns:1fr}
+ .player-meta{flex-wrap:wrap}
+}
