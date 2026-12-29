@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 367,
+  "eligibleGames": 395,
   "games": [
     {
       "id": "lunar-post",
@@ -5810,6 +5810,202 @@
       "provider": "madkidgames",
       "ready": true,
       "tags": "truck,mad-truck,mad,truck-challenge,4x-racing"
+    },
+    {
+      "title": "Mini Car Race 3D",
+      "embed": "https://www.madkidgames.com/full/mini-car-race-3d",
+      "image": "https://www.madkidgames.com/games/mini-car-race-3d/thumb_2.jpg",
+      "tags": "car,drive,car-race,mini-car,race-3d,mini-race",
+      "description": ""
+    },
+    {
+      "title": "Rhino King Animal Simulator",
+      "embed": "https://www.madkidgames.com/full/rhino-king-animal-simulator",
+      "image": "https://www.madkidgames.com/games/rhino-king-animal-simulator/thumb_2.jpg",
+      "tags": "3d,survival,animal,rhino,rhino-king,rhino-animal",
+      "description": ""
+    },
+    {
+      "title": "Art By Numbers",
+      "embed": "https://www.madkidgames.com/full/art-by-numbers",
+      "image": "https://www.madkidgames.com/games/art-by-numbers/thumb_2.jpg",
+      "tags": "draw,color,art,drawing,art-number,coloring",
+      "description": ""
+    },
+    {
+      "title": "Survival Island Idle Game",
+      "embed": "https://www.madkidgames.com/full/survival-island-idle-game",
+      "image": "https://www.madkidgames.com/games/survival-island-idle-game/thumb_2.jpg",
+      "tags": "3d,idle,survival-island,island,idle-game,3d-survival",
+      "description": ""
+    },
+    {
+      "title": "Hill Climb Racing McQueen",
+      "embed": "https://www.madkidgames.com/full/hill-climb-racing-mcqueen",
+      "image": "https://www.madkidgames.com/games/hill-climb-racing-mcqueen/thumb_2.jpg",
+      "tags": "hill-climb,racing-mcqueen,mcqueen",
+      "description": ""
+    },
+    {
+      "title": "Brain On Dot Physics",
+      "embed": "https://www.madkidgames.com/full/brain-on-dot-physics",
+      "image": "https://www.madkidgames.com/games/brain-on-dot-physics/thumb_2.jpg",
+      "tags": "puzzle,physics,physics-puzzle,brain-on,dot",
+      "description": ""
+    },
+    {
+      "title": "Machinery - Physics Puzzle",
+      "embed": "https://www.madkidgames.com/full/machinery-physics-puzzle",
+      "image": "https://www.madkidgames.com/games/machinery-physics-puzzle/thumb_2.jpg",
+      "tags": "machinery,physcis,physics-puzzle,machine-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Brain Crazy - IQ Challenge Puzzle",
+      "embed": "https://www.madkidgames.com/full/brain-crazy-iq-challenge-puzzle",
+      "image": "https://www.madkidgames.com/games/brain-crazy-iq-challenge-puzzle/thumb_2.jpg",
+      "tags": "puzzle,brain-crazy,brain,crazy,iq-challenge",
+      "description": ""
+    },
+    {
+      "title": "Hero Tower Wars - Merge Puzzle",
+      "embed": "https://www.madkidgames.com/full/hero-tower-wars-merge-puzzle",
+      "image": "https://www.madkidgames.com/games/hero-tower-wars-merge-puzzle/thumb_2.jpg",
+      "tags": "puzzle,hero-tower,tower-wars,hero-wars,merge-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Wolf Survival Simulator",
+      "embed": "https://www.madkidgames.com/full/wolf-survival-simulator",
+      "image": "https://www.madkidgames.com/games/wolf-survival-simulator/thumb_2.jpg",
+      "tags": "3d,simulator,survival,animal,wolf,wolf-sim",
+      "description": ""
+    },
+    {
+      "title": "Cute Nail Art Designs Game 3D",
+      "embed": "https://www.madkidgames.com/full/cute-nail-art-designs-game-3d",
+      "image": "https://www.madkidgames.com/games/cute-nail-art-designs-game-3d/thumb_2.jpg",
+      "tags": "nail-art,art-designs,cute-nail,art-game,girl,girl-games,game-girls",
+      "description": ""
+    },
+    {
+      "title": "Number Master: Run and Merge",
+      "embed": "https://www.madkidgames.com/full/number-master-run-and-merge",
+      "image": "https://www.madkidgames.com/games/number-master-run-and-merge/thumb_2.jpg",
+      "tags": "number-run,number,number-master,math-run,math-runner,run-merge",
+      "description": ""
+    },
+    {
+      "title": "Cozy Organizer Stress Free Fun",
+      "embed": "https://www.madkidgames.com/full/cozy-organizer-stress-free-fun",
+      "image": "https://www.madkidgames.com/games/cozy-organizer-stress-free-fun/thumb_2.jpg",
+      "tags": "2d,job-simulator,cozy-organizer,stress-free,free-fun,cozy,job",
+      "description": ""
+    },
+    {
+      "title": "Dreamland Solitaire - Fantasy Card Game",
+      "embed": "https://www.madkidgames.com/full/dreamland-solitaire-fantasy-card-game",
+      "image": "https://www.madkidgames.com/games/dreamland-solitaire-fantasy-card-game/thumb_2.jpg",
+      "tags": "dreamland,solitaire,solitaire-card,card",
+      "description": ""
+    },
+    {
+      "title": "Disaster Will Strike",
+      "embed": "https://www.madkidgames.com/full/disaster-will-strike",
+      "image": "https://www.madkidgames.com/games/disaster-will-strike/thumb_2.jpg",
+      "tags": "puzzle,disaster,nature-puzzle,nature-strike",
+      "description": ""
+    },
+    {
+      "title": "Fashion Dress Up Game",
+      "embed": "https://www.madkidgames.com/full/fashion-dress-up-game",
+      "image": "https://www.madkidgames.com/games/fashion-dress-up-game/thumb_2.jpg",
+      "tags": "fashion,dress-up,fashion-dress,dressing,dress",
+      "description": ""
+    },
+    {
+      "title": "1010 Block Puzzle Game",
+      "embed": "https://www.madkidgames.com/full/1010-block-puzzle-game",
+      "image": "https://www.madkidgames.com/games/1010-block-puzzle-game/thumb_2.jpg",
+      "tags": "puzzle,block-puzzle,1010,1010-block,1010-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Block Blast Puzzle Game",
+      "embed": "https://www.madkidgames.com/full/block-blast-puzzle-game",
+      "image": "https://www.madkidgames.com/games/block-blast-puzzle-game/thumb_2.jpg",
+      "tags": "2d,puzzle,block,blast,block-blast,blast-puzzle,block-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Bus Stop Jam",
+      "embed": "https://www.madkidgames.com/full/bus-stop-jam",
+      "image": "https://www.madkidgames.com/games/bus-stop-jam/thumb_2.jpg",
+      "tags": "puzzle,bus-stop,stop-jam,bus-puzzle,jam-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Idle Worker Tycoon",
+      "embed": "https://www.madkidgames.com/full/idle-worker-tycoon-game",
+      "image": "https://www.madkidgames.com/games/idle-worker-tycoon-game/thumb_2.jpg",
+      "tags": "2d,tycoon,idle-tycoon,idle-worker,worker-tycoon",
+      "description": ""
+    },
+    {
+      "title": "Unicorn Dress Up - Girls Games",
+      "embed": "https://www.madkidgames.com/full/unicorn-dress-up-girls-games",
+      "image": "https://www.madkidgames.com/games/unicorn-dress-up-girls-games/thumb_2.jpg",
+      "tags": "dress-up,girl,unicorn,unicorn-dress,girl-game,girls",
+      "description": ""
+    },
+    {
+      "title": "Tiny Wings Flappy Plane",
+      "embed": "https://www.madkidgames.com/full/tiny-wings-flappy-plane",
+      "image": "https://www.madkidgames.com/games/tiny-wings-flappy-plane/thumb_2.jpg",
+      "tags": "tiny-wings,flappy,plane,flappy-plane",
+      "description": ""
+    },
+    {
+      "title": "Lots of Things Hidden Object",
+      "embed": "https://www.madkidgames.com/full/lots-of-things-hidden-object",
+      "image": "https://www.madkidgames.com/games/lots-of-things-hidden-object/thumb_2.jpg",
+      "tags": "puzzle,lots-things,hidden,hidden-object,hidden-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Heroes of Chess",
+      "embed": "https://www.madkidgames.com/full/heroes-of-chess",
+      "image": "https://www.madkidgames.com/games/heroes-of-chess/thumb_2.jpg",
+      "tags": "heroes-chess,chess-heroes,chess,heroes",
+      "description": ""
+    },
+    {
+      "title": "3D Tennis",
+      "embed": "https://www.madkidgames.com/full/3d-tennis",
+      "image": "https://www.madkidgames.com/games/3d-tennis/thumb_2.jpg",
+      "tags": "3d,sports,tennis,3d-tennis,tennis-3d,competitive,tennis-sport",
+      "description": ""
+    },
+    {
+      "title": "Unchained You Can Never Escape",
+      "embed": "https://www.madkidgames.com/full/unchained-you-can-never-escape",
+      "image": "https://www.madkidgames.com/games/unchained-you-can-never-escape/thumb_2.jpg",
+      "tags": "escape,escape-puzzle,unchained",
+      "description": ""
+    },
+    {
+      "title": "Farm Peace – Farming Game",
+      "embed": "https://www.madkidgames.com/full/farm-peace-farming-game",
+      "image": "https://www.madkidgames.com/games/farm-peace-farming-game/thumb_2.jpg",
+      "tags": "farm,farming,farm-peace,farming-peace",
+      "description": ""
+    },
+    {
+      "title": "Race Warrior 3D Car Racing",
+      "embed": "https://www.madkidgames.com/full/race-warrior-3d-car-racing",
+      "image": "https://www.madkidgames.com/games/race-warrior-3d-car-racing/thumb_2.jpg",
+      "tags": "3d,car,racing,car-race,car-racing,race,race-warrior",
+      "description": ""
     }
   ]
 }
