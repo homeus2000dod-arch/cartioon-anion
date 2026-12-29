@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 425,
+  "eligibleGames": 435,
   "games": [
     {
       "id": "lunar-post",
@@ -6215,6 +6215,76 @@
       "embed": "https://www.madkidgames.com/full/monster-makeover-3d-mix-monsters",
       "image": "https://www.madkidgames.com/games/monster-makeover-3d-mix-monsters/thumb_2.jpg",
       "tags": "makeover,mix-monster,make-over,make-up",
+      "description": ""
+    },
+    {
+      "title": "Happy Farm Day Farm Empire Idle Tycoon",
+      "embed": "https://www.madkidgames.com/full/happy-farm-day-farm-empire-idle-tycoon",
+      "image": "https://www.madkidgames.com/games/happy-farm-day-farm-empire-idle-tycoon/thumb_2.jpg",
+      "tags": "farm,idle,idle-tycoon,farm-day,idle-farm",
+      "description": ""
+    },
+    {
+      "title": "Slope Down First Trip",
+      "embed": "https://www.madkidgames.com/full/slope-down-first-trip",
+      "image": "https://www.madkidgames.com/games/slope-down-first-trip/thumb_2.jpg",
+      "tags": "ball,slope,slope-down,slope-3d,slope-first,slope-trip,ball-game",
+      "description": ""
+    },
+    {
+      "title": "Tiles Match 3 Zoo Tiles",
+      "embed": "https://www.madkidgames.com/full/tiles-match-3-zoo-tiles",
+      "image": "https://www.madkidgames.com/games/tiles-match-3-zoo-tiles/thumb_2.jpg",
+      "tags": "2d,match-3,tiles,tile,zoo-tiles,puzzle",
+      "description": ""
+    },
+    {
+      "title": "Drag Racing: Bike Edition",
+      "embed": "https://www.madkidgames.com/full/drag-racing-bike-edition",
+      "image": "https://www.madkidgames.com/games/drag-racing-bike-edition/thumb_2.jpg",
+      "tags": "2d,bike,drag-racing,drag,bike-racing,biker",
+      "description": ""
+    },
+    {
+      "title": "Art By Numbers 6",
+      "embed": "https://www.madkidgames.com/full/art-by-numbers-6",
+      "image": "https://www.madkidgames.com/games/art-by-numbers-6/thumb_2.jpg",
+      "tags": "draw,color,art,drawing,art-number,coloring,art-numbers",
+      "description": ""
+    },
+    {
+      "title": "Domino Hexa Puzzle",
+      "embed": "https://www.madkidgames.com/full/domino-hexa-puzzle",
+      "image": "https://www.madkidgames.com/games/domino-hexa-puzzle/thumb_2.jpg",
+      "tags": "2d,puzzle,hexa,domino,hexa-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Arrows – Puzzle Escape",
+      "embed": "https://www.madkidgames.com/full/arrows-puzzle-escape",
+      "image": "https://www.madkidgames.com/games/arrows-puzzle-escape/thumb_2.jpg",
+      "tags": "puzzle,logic-puzzle,puzzle-escape,arrow-puzzle,logic,arrows,arrow-escape",
+      "description": ""
+    },
+    {
+      "title": "Sudoku.com – Sudoku Puzzle",
+      "embed": "https://www.madkidgames.com/full/sudoku-com-sudoku-puzzle",
+      "image": "https://www.madkidgames.com/games/sudoku-com-sudoku-puzzle/thumb_2.jpg",
+      "tags": "puzzle,sudoku,suduku,sodoku,sudoku-puzzle,sodoku-puzzle,suduko-puzzle",
+      "description": ""
+    },
+    {
+      "title": "Mekorama",
+      "embed": "https://www.madkidgames.com/full/mekorama",
+      "image": "https://www.madkidgames.com/games/mekorama/thumb_2.jpg",
+      "tags": "2d,puzzle,robot,logic-puzzle,casual,logic,mekorama",
+      "description": ""
+    },
+    {
+      "title": "Cannibals & Missionaries",
+      "embed": "https://www.madkidgames.com/full/cannibals-and-missionaries",
+      "image": "https://www.madkidgames.com/games/cannibals-and-missionaries/thumb_2.jpg",
+      "tags": "puzzle,logic-puzzle,logic,cannibals,missionaries",
       "description": ""
     }
   ]
