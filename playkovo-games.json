@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 319,
+  "eligibleGames": 324,
   "games": [
     {
       "id": "lunar-post",
@@ -5138,6 +5138,76 @@
       "provider": "madkidgames",
       "ready": true,
       "tags": "skateboard,epic-skater,epic-skate,skate-epic,skater-epic,skate,skateboarding"
+    },
+    {
+      "id": "ranmen-master-ramen-cooking-game",
+      "title": "Ranmen Master Ramen Cooking Game",
+      "desc": "تحضير أطباق الرامن وإدارة خطوات الطبخ.",
+      "category": "ألعاب أطفال",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/ranmen-master-ramen-cooking-game",
+      "embed": "https://www.madkidgames.com/full/ranmen-master-ramen-cooking-game",
+      "coverImage": "https://www.madkidgames.com/games/ranmen-master-ramen-cooking-game/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/ranmen-master-ramen-cooking-game/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "2d,cooking,ranmen,ramen,ramen-master,ranmen-master"
+    },
+    {
+      "id": "formula-race-championship-f1-racing",
+      "title": "Formula Race Championship F1 Racing",
+      "desc": "سباقات سيارات فورمولا وتحديات حلبات.",
+      "category": "ألعاب قيادة",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/formula-race-championship-f1-racing",
+      "embed": "https://www.madkidgames.com/full/formula-race-championship-f1-racing",
+      "coverImage": "https://www.madkidgames.com/games/formula-race-championship-f1-racing/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/formula-race-championship-f1-racing/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "formula-race,f1-championship,formula-f1,f1-racing"
+    },
+    {
+      "id": "buca-fun-satisfying-game",
+      "title": "Buca! Fun Satisfying Game",
+      "desc": "لعبة ثلاثية الأبعاد هادئة ومريحة تعتمد على التفاعل والمهارة.",
+      "category": "ألعاب خفيفة",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/buca-fun-satisfying-game",
+      "embed": "https://www.madkidgames.com/full/buca-fun-satisfying-game",
+      "coverImage": "https://www.madkidgames.com/games/buca-fun-satisfying-game/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/buca-fun-satisfying-game/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "3d,relaxing,buca,satisfying,buca-fun,fun-satisfying,relax"
+    },
+    {
+      "id": "baking-bread-cooking-game",
+      "title": "Baking Bread Cooking Game",
+      "desc": "خبز وتجهيز أنواع من الخبز في لعبة طبخ.",
+      "category": "ألعاب أطفال",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/baking-bread-cooking-game",
+      "embed": "https://www.madkidgames.com/full/baking-bread-cooking-game",
+      "coverImage": "https://www.madkidgames.com/games/baking-bread-cooking-game/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/baking-bread-cooking-game/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "2d,cooking,baking-bread,cooking-game,baking,bread"
+    },
+    {
+      "id": "data-wing",
+      "title": "Data Wing",
+      "desc": "سباق رقمي سريع بمسارات نيون وتحديات تحكم.",
+      "category": "ألعاب قيادة",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/data-wing",
+      "embed": "https://www.madkidgames.com/full/data-wing",
+      "coverImage": "https://www.madkidgames.com/games/data-wing/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/data-wing/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "2d-race,data-wing,neon,digital,track-race"
     }
   ]
 }
