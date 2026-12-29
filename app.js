@@ -257,7 +257,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredIns
     if(game.height)existing.frameHeight=game.height;
    }else if(slug&&embed){
     const image=validAsset(thumb),banner=validAsset(cover);
-    GAMES.push({id:slug,title:game.title||game.gameName||slug,desc:game.shortDescription||game.description||'',icon:'',iconImage:image,coverImage:banner,category:'ألعاب خفيفة',platform:'متصفح',url:embed,ready:true,provider:'playkovo',frameWidth:game.width||960,frameHeight:game.height||540});
+    GAMES.push({id:slug,title:game.title||game.gameName||slug,desc:game.shortDescription||game.description||'',icon:'',iconImage:image,coverImage:banner,category:game.category||'ألعاب خفيفة',platform:'متصفح',url:embed,tags:game.tags||[],ready:true,provider:'playkovo',frameWidth:game.width||960,frameHeight:game.height||540});
     added++;
    }
   }
