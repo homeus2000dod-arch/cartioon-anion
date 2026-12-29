@@ -1,6 +1,11 @@
 name: Check game links
 
 on:
+  push:
+    paths:
+      - 'playkovo-games.json'
+      - 'scripts/check-game-links.mjs'
+      - '.github/workflows/check-game-links.yml'
   workflow_dispatch:
   schedule:
     - cron: "17 6 * * 1"
