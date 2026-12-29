@@ -690,3 +690,10 @@ body.entry-locked{overflow:hidden}
 .game-share-panel textarea{resize:vertical;direction:ltr;text-align:left;font-family:ui-monospace,monospace;font-size:.82rem}
 .game-share-panel small{color:#a9c0ad;line-height:1.7}
 @media(max-width:600px){.game-share-copy{display:grid}.game-share-copy button{width:100%}.game-share-panel{padding:12px}}
+
+
+/* AniOn game cards: image-only until hover, keyboard focus, or touch reveal. */
+.game-card:has(.game-cover-image) .game-cover-title{opacity:0;transform:translateY(9px);}
+.game-card:hover .game-cover-title,.game-card:focus-visible .game-cover-title,.game-card.title-revealed .game-cover-title{opacity:1;transform:translateY(0);}
+.game-cover-title{pointer-events:none;}
+@media(hover:none) and (pointer:coarse){.game-card:active .game-cover-title{opacity:1;transform:translateY(0);}}
