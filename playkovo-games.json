@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 183,
+  "eligibleGames": 187,
   "games": [
     {
       "id": "lunar-post",
@@ -3254,6 +3254,42 @@
       "provider": "madkidgames",
       "ready": true,
       "tags": "kids,kid,toca,toca-boca,toca-boka,toac-life,toca-town,toca-city"
+    },
+    {
+      "id": "toca-boca-life-neighborhood",
+      "title": "Toca Boca Life Neighborhood",
+      "embed": "https://www.madkidgames.com/full/toca-boca-life-neighborhood",
+      "image": "https://www.madkidgames.com/games/toca-boca-life-neighborhood/thumb_2.jpg",
+      "category": "مغامرات",
+      "provider": "madkidgames",
+      "tags": "kids,kid,toca,toca-boca,toca-life,toca-kids,kid-toca,boca-toca"
+    },
+    {
+      "id": "hot-wheels-race-off",
+      "title": "Hot Wheels Race Off",
+      "embed": "https://www.madkidgames.com/full/hot-wheels-race-off",
+      "image": "https://www.madkidgames.com/games/hot-wheels-race-off/thumb_2.jpg",
+      "category": "سباقات",
+      "provider": "madkidgames",
+      "tags": "3d,car,driving,drive,car-race,race,hot-wheels,race-off,car-drive"
+    },
+    {
+      "id": "airplane-flight-simulator-evo",
+      "title": "Airplane Flight Simulator Evo",
+      "embed": "https://www.madkidgames.com/full/airplane-flight-simulator-evo",
+      "image": "https://www.madkidgames.com/games/airplane-flight-simulator-evo/thumb_2.jpg",
+      "category": "محاكاة",
+      "provider": "madkidgames",
+      "tags": "simulator,airplane-flight,airplane"
+    },
+    {
+      "id": "bus-simulator-ultimate",
+      "title": "Bus Simulator Ultimate",
+      "embed": "https://www.madkidgames.com/full/bus-simulator-ultimate",
+      "image": "https://www.madkidgames.com/games/bus-simulator-ultimate/thumb_2.jpg",
+      "category": "محاكاة",
+      "provider": "madkidgames",
+      "tags": "bus-driver,bus-simulator,bus-drive,bus-sim,bus-game,bus-ultimate,bus-manager"
     }
   ]
 }
