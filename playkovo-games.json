@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 187,
+  "eligibleGames": 188,
   "games": [
     {
       "id": "lunar-post",
@@ -3290,6 +3290,20 @@
       "category": "محاكاة",
       "provider": "madkidgames",
       "tags": "bus-driver,bus-simulator,bus-drive,bus-sim,bus-game,bus-ultimate,bus-manager"
+    },
+    {
+      "id": "stickman-party-234-minigames",
+      "title": "Stickman Party 234 MiniGames",
+      "desc": "مجموعة ألعاب مصغّرة جماعية يمكن لعبها مع الأصدقاء على جهاز واحد، تضم تحديات متنوعة مثل السباقات وكرة القدم وألعاب المهارة.",
+      "category": "ألعاب جماعية",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/stickman-party-234-minigames",
+      "embed": "https://www.madkidgames.com/full/stickman-party-234-minigames",
+      "coverImage": "https://www.madkidgames.com/games/stickman-party-234-minigames/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/stickman-party-234-minigames/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "2d,stickman,stickman-party,minigames,mini-games,stick-man,party-stickman,stickman-234,multiplayer"
     }
   ]
 }
