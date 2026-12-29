@@ -819,3 +819,33 @@ img,video,iframe{max-width:100%}
   .game-grid,.poster-grid{gap:7px}
   .game-info h3{font-size:11px}
 }
+
+
+/* Compact game tiles and square cards across the AniOn game gallery */
+.game-grid{
+  grid-template-columns:repeat(7,minmax(0,1fr))!important;
+  gap:8px!important;
+}
+.game-card{
+  border-radius:9px!important;
+}
+.game-card:has(.game-cover-image){
+  aspect-ratio:1/1!important;
+  border-radius:9px!important;
+}
+.game-art-placeholder{
+  min-height:0;
+  font-size:clamp(1.5rem,3vw,3rem);
+}
+.recent-grid{
+  grid-template-columns:repeat(8,minmax(0,1fr));
+  gap:8px;
+}
+@media(max-width:1050px){
+  .game-grid{grid-template-columns:repeat(5,minmax(0,1fr))!important;gap:8px!important}
+  .recent-grid{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:760px){
+  .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  .recent-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+}
