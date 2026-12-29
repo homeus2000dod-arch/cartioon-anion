@@ -3058,6 +3058,84 @@
       "tags": [
         "io-games"
       ]
+    },
+    {
+      "id": "subway-surfers",
+      "title": "Subway Surfers",
+      "desc": "لعبة جري لا نهائي؛ تفادَ العوائق واجمع القطع أثناء الركض في المدينة.",
+      "icon": "",
+      "iconImage": "https://www.madkidgames.com/games/subway-surfers/thumb_2.jpg",
+      "coverImage": "https://www.madkidgames.com/games/subway-surfers/thumb_2.jpg",
+      "category": "ألعاب خفيفة",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/subway-surfers",
+      "ready": true,
+      "provider": "madkidgames",
+      "tags": [
+        "3d",
+        "runner",
+        "casual",
+        "subway-surfers",
+        "run"
+      ]
+    },
+    {
+      "id": "offroad-outlaws",
+      "title": "Offroad Outlaws",
+      "desc": "قد السيارة على الطرق الوعرة واستكشف مسارات القيادة.",
+      "icon": "",
+      "iconImage": "https://www.madkidgames.com/games/offroad-outlaws/thumb_2.jpg",
+      "coverImage": "https://www.madkidgames.com/games/offroad-outlaws/thumb_2.jpg",
+      "category": "سباقات السيارات",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/offroad-outlaws",
+      "ready": true,
+      "provider": "madkidgames",
+      "tags": [
+        "car",
+        "drive",
+        "race",
+        "offroad"
+      ]
+    },
+    {
+      "id": "purble-place",
+      "title": "Purble Place",
+      "desc": "مجموعة ألعاب صغيرة لطيفة تعتمد على الذاكرة والملاحظة والمهارة.",
+      "icon": "",
+      "iconImage": "https://www.madkidgames.com/games/purble-place/thumb_2.jpg",
+      "coverImage": "https://www.madkidgames.com/games/purble-place/thumb_2.jpg",
+      "category": "ألعاب الألغاز",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/purble-place",
+      "ready": true,
+      "provider": "madkidgames",
+      "tags": [
+        "2d",
+        "purbleplace",
+        "cake",
+        "windows-game"
+      ]
+    },
+    {
+      "id": "toca-boca-life-vacation",
+      "title": "Toca Boca Life Vacation",
+      "desc": "استكشف أجواء العطلة والأنشطة في عالم Toca Boca.",
+      "icon": "",
+      "iconImage": "https://www.madkidgames.com/games/toca-boca-life-vacation/thumb_2.jpg",
+      "coverImage": "https://www.madkidgames.com/games/toca-boca-life-vacation/thumb_2.jpg",
+      "category": "مغامرات",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/toca-boca-life-vacation",
+      "ready": true,
+      "provider": "madkidgames",
+      "tags": [
+        "kids",
+        "toca",
+        "toca-boca",
+        "toca-life",
+        "vacation"
+      ]
     }
   ]
 }
