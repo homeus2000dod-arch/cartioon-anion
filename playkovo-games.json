@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 143,
+  "eligibleGames": 183,
   "games": [
     {
       "id": "lunar-post",
@@ -3198,6 +3198,62 @@
         "pepi-house",
         "pepi-family"
       ]
+    },
+    {
+      "title": "Hot Wheels Race Off Multiplayer",
+      "id": "hot-wheels-race-off-multiplayer",
+      "desc": "سباق سيارات ثلاثي الأبعاد مع مسارات وتحديات متعددة اللاعبين.",
+      "category": "سباقات",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/hot-wheels-race-off-multiplayer",
+      "embed": "https://www.madkidgames.com/full/hot-wheels-race-off-multiplayer",
+      "coverImage": "https://www.madkidgames.com/games/hot-wheels-race-off-multiplayer/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/hot-wheels-race-off-multiplayer/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "3d,car-race,car-racing,hot-wheels,race-off,3d-car,hwro,multiplayer"
+    },
+    {
+      "title": "Geometry Dash",
+      "id": "geometry-dash",
+      "desc": "لعبة منصات وإيقاع تتطلب توقيتاً دقيقاً وتجاوز العقبات.",
+      "category": "ألعاب مهارة",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/geometry-dash",
+      "embed": "https://www.madkidgames.com/full/geometry-dash",
+      "coverImage": "https://www.madkidgames.com/games/geometry-dash/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/geometry-dash/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "2d,puzzle,runner,platformer,geometry-dash,geometry,dash"
+    },
+    {
+      "title": "Toca Boca Life School",
+      "id": "toca-boca-life-school",
+      "desc": "محاكاة واستكشاف الحياة المدرسية في عالم Toca Boca.",
+      "category": "مغامرات",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/toca-boca-life-school",
+      "embed": "https://www.madkidgames.com/full/toca-boca-life-school",
+      "coverImage": "https://www.madkidgames.com/games/toca-boca-life-school/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/toca-boca-life-school/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "kids,kid,toca,toca-boca,toca-life,toca-kids,kids-toca,kid-toca,toca-kid,toca-school"
+    },
+    {
+      "title": "Toca Boca Life Town",
+      "id": "toca-boca-life-town",
+      "desc": "استكشاف ومحاكاة الحياة اليومية في مدينة Toca Boca.",
+      "category": "مغامرات",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/toca-boca-life-town",
+      "embed": "https://www.madkidgames.com/full/toca-boca-life-town",
+      "coverImage": "https://www.madkidgames.com/games/toca-boca-life-town/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/toca-boca-life-town/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "kids,kid,toca,toca-boca,toca-boka,toac-life,toca-town,toca-city"
     }
   ]
 }
