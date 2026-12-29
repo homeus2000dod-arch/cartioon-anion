@@ -3136,6 +3136,68 @@
         "toca-life",
         "vacation"
       ]
+    },
+    {
+      "id": "toca-boca-life-city",
+      "title": "Toca Boca Life City",
+      "desc": "استكشف المدينة وتفاعل مع الأماكن والشخصيات في عالم Toca Boca.",
+      "icon": "",
+      "iconImage": "https://www.madkidgames.com/games/toca-boca-life-city/thumb_2.jpg",
+      "coverImage": "https://www.madkidgames.com/games/toca-boca-life-city/thumb_2.jpg",
+      "category": "مغامرات",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/toca-boca-life-city",
+      "ready": true,
+      "provider": "madkidgames",
+      "tags": [
+        "kids",
+        "educational",
+        "toca",
+        "toca-boca",
+        "toca-city",
+        "toca-life"
+      ]
+    },
+    {
+      "id": "free-kick-football-3d-soccer",
+      "title": "Free Kick Football 3D Soccer",
+      "desc": "اختبر مهارتك في تنفيذ الركلات الحرة في تجربة كرة قدم ثلاثية الأبعاد.",
+      "icon": "",
+      "iconImage": "https://www.madkidgames.com/games/free-kick-football-3d-soccer/thumb_2.jpg",
+      "coverImage": "https://www.madkidgames.com/games/free-kick-football-3d-soccer/thumb_2.jpg",
+      "category": "ألعاب 3D",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/free-kick-football-3d-soccer",
+      "ready": true,
+      "provider": "madkidgames",
+      "tags": [
+        "3d",
+        "sports",
+        "free-kick",
+        "football",
+        "soccer",
+        "kick"
+      ]
+    },
+    {
+      "id": "pepi-house-happy-family",
+      "title": "Pepi House Happy Family",
+      "desc": "اكتشف المنزل وتفاعل مع أفراد العائلة والأنشطة اليومية في لعبة محاكاة مرحة.",
+      "icon": "",
+      "iconImage": "https://www.madkidgames.com/games/pepi-house-happy-family/thumb_2.jpg",
+      "coverImage": "https://www.madkidgames.com/games/pepi-house-happy-family/thumb_2.jpg",
+      "category": "مغامرات",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/pepi-house-happy-family",
+      "ready": true,
+      "provider": "madkidgames",
+      "tags": [
+        "kids",
+        "educational",
+        "pepi",
+        "pepi-house",
+        "pepi-family"
+      ]
     }
   ]
 }
