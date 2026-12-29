@@ -2,7 +2,7 @@
   "source": "PlayKovo catalog supplied by site owner",
   "sourceAdvertisedTotal": 298,
   "completeSourceRecords": 236,
-  "eligibleGames": 189,
+  "eligibleGames": 190,
   "games": [
     {
       "id": "lunar-post",
@@ -3318,6 +3318,20 @@
       "provider": "madkidgames",
       "ready": true,
       "tags": "3d,car,racing,car-race,simulator,race,ultimate-car,car-driving,driving-sim"
+    },
+    {
+      "id": "driving-school-2017",
+      "title": "Driving School 2017",
+      "desc": "محاكاة قيادة سيارات تتضمن تعلّم أساسيات القيادة والتدرّب على الطرق في بيئة افتراضية.",
+      "category": "محاكاة",
+      "platform": "متصفح",
+      "url": "https://www.madkidgames.com/full/driving-school-2017",
+      "embed": "https://www.madkidgames.com/full/driving-school-2017",
+      "coverImage": "https://www.madkidgames.com/games/driving-school-2017/thumb_2.jpg",
+      "iconImage": "https://www.madkidgames.com/games/driving-school-2017/thumb_2.jpg",
+      "provider": "madkidgames",
+      "ready": true,
+      "tags": "simulator,driving-sim,simulation,car-drive,driving-school,learn-driving,driving-tutor,drive-learn"
     }
   ]
 }
