@@ -1,5 +1,47 @@
-const CACHE='cartioon-anion-v17';
-const FILES=['./','./index.html','./style.css','./app.js','./archive-bag.js','./sw.js','./favicon.ico','./favicon.png','./manifest.webmanifest','./assets/cartioon-anion-logo-animated.webp','./i18n.js','./engine.js','./games/star-hawks.html','./games/star-catcher.html','./games/lightning-duel.html','./games/light-war.html','./games/giants-arena.html','./assets/space-game-icon.svg','./assets/games/star-hawks.svg','./assets/games/star-catcher.svg','./assets/games/lightning-duel.svg','./assets/games/light-war.svg','./assets/games/giants-arena.svg','./space-journey-3d.html','./electric-racing.html','./games/neon-road.html','./games/galaxy-tunnel.html','./games/dawn-bird.html','./games/dream-tower.html','./games/emerald-snake.html','./games/crystal-breaker.html','./assets/games/neon-road.svg','./assets/games/galaxy-tunnel.svg','./assets/games/dawn-bird.svg','./assets/games/dream-tower.svg','./assets/games/emerald-snake.svg','./assets/games/crystal-breaker.svg','./assets/electric-racing-cover.svg'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
-self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
-self.addEventListener('fetch',e=>{if(e.request.method==='GET')e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));});
+/* CARTIOON ANION — resilient cache; never fail install because one optional asset is absent. */
+const CACHE='cartioon-anion-v18';
+const FILES=[
+ './','./index.html','./style.css','./app.js','./archive-bag.js','./sw.js',
+ './manifest.webmanifest','./i18n.js','./engine.js',
+ './games/star-hawks.html','./games/star-catcher.html','./games/lightning-duel.html',
+ './games/light-war.html','./games/giants-arena.html','./space-journey-3d.html',
+ './electric-racing.html','./games/neon-road.html','./games/galaxy-tunnel.html',
+ './games/dawn-bird.html','./games/dream-tower.html','./games/emerald-snake.html',
+ './games/crystal-breaker.html'
+];
+self.addEventListener('install',event=>{
+ event.waitUntil((async()=>{
+  const cache=await caches.open(CACHE);
+  await Promise.allSettled(FILES.map(file=>cache.add(file)));
+  await self.skipWaiting();
+ })());
+});
+self.addEventListener('activate',event=>{
+ event.waitUntil((async()=>{
+  const keys=await caches.keys();
+  await Promise.all(keys.filter(key=>key.startsWith('cartioon-anion-')&&key!==CACHE).map(key=>caches.delete(key)));
+  await self.clients.claim();
+ })());
+});
+self.addEventListener('fetch',event=>{
+ const request=event.request;
+ if(request.method!=='GET'||new URL(request.url).origin!==self.location.origin)return;
+ const url=new URL(request.url);
+ const core=url.pathname.endsWith('/index.html')||url.pathname.endsWith('/app.js')||url.pathname.endsWith('/style.css')||url.pathname.endsWith('/sw.js');
+ if(request.mode==='navigate'||core){
+  event.respondWith((async()=>{
+   const cache=await caches.open(CACHE);
+   try{
+    const fresh=await fetch(request,{cache:'no-store'});
+    if(fresh.ok)cache.put(request,fresh.clone()).catch(()=>{});
+    return fresh;
+   }catch(error){
+    const cached=await cache.match(request)||await cache.match('./index.html');
+    if(cached)return cached;
+    throw error;
+   }
+  })());
+  return;
+ }
+ event.respondWith(caches.match(request).then(cached=>cached||fetch(request)));
+});
