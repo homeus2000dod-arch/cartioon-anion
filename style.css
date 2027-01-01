@@ -988,3 +988,6 @@ img,video,iframe{max-width:100%}
 .game-brand-launch img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 18px #70c84b66);}
 .game-brand-launch strong{font-size:18px;letter-spacing:.04em;}
 @media(max-width:460px){.game-card .game-card-name{font-size:11px;min-height:36px;}}
+
+/* Kiz10 browser games launch and fallback */
+.poki-screen .game-source-link{position:absolute;z-index:8;top:10px;inset-inline-end:10px;padding:7px 10px;border:1px solid #8ebd75;border-radius:9px;background:#0a1b10ed;color:#e9ffdf;font-size:10px;font-weight:800;text-decoration:none}.poki-screen .game-source-link:hover{background:#1b3b25}.poki-screen .playkovo-start{z-index:6}
