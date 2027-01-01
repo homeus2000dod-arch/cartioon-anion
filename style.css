@@ -935,3 +935,41 @@ img,video,iframe{max-width:100%}
 @media(prefers-reduced-motion:reduce){
   .game-cover-image,.game-card,.game-cover-art{transition:none!important}
 }
+
+
+/* CARTIOON home anime spotlight carousel */
+.anime-showcase{
+  margin:0 auto 26px;
+  padding:18px clamp(14px,4vw,42px) 20px;
+  max-width:1500px;
+  overflow:hidden;
+  border-block:1px solid rgba(140,255,56,.13);
+  background:linear-gradient(110deg,rgba(12,30,17,.92),rgba(18,38,24,.62),rgba(8,20,12,.92));
+}
+.anime-showcase-head{display:flex;align-items:end;justify-content:space-between;gap:14px;margin:0 0 14px}
+.anime-showcase-head h2{margin:3px 0;font-size:clamp(19px,2.5vw,27px)}
+.anime-showcase-head p{margin:0;color:var(--muted);font-size:11px}
+.anime-showcase-window{overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.anime-showcase-track{display:flex;gap:12px;width:max-content;direction:ltr;animation:anionAnimeDrift 46s linear infinite}
+.anime-showcase-window:hover .anime-showcase-track,.anime-showcase-window:focus-within .anime-showcase-track{animation-play-state:paused}
+.anime-showcase-card{position:relative;flex:0 0 clamp(150px,17vw,225px);height:clamp(105px,12vw,155px);overflow:hidden;border:1px solid rgba(175,255,155,.2);border-radius:12px;background:#101d13;padding:0;cursor:pointer;text-align:right}
+.anime-showcase-card img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .45s ease,filter .45s ease}
+.anime-showcase-card:hover img,.anime-showcase-card:focus-visible img{transform:scale(1.07);filter:saturate(1.12)}
+.anime-showcase-card span{position:absolute;inset:auto 0 0;padding:24px 11px 9px;color:#fff;font-weight:900;font-size:12px;background:linear-gradient(transparent,rgba(0,0,0,.9));text-shadow:0 2px 5px #000}
+@keyframes anionAnimeDrift{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.anime-showcase-track{animation:none;overflow-x:auto}}
+@media(max-width:600px){.anime-showcase{padding:14px 10px}.anime-showcase-head{align-items:start;flex-direction:column}.anime-showcase-card{flex-basis:148px;height:105px}.anime-showcase-track{gap:8px;animation-duration:35s}}
+/* Unified watch/detail page presentation */
+.watch-page .detail-top{margin:0 0 12px;padding-top:18px;padding-bottom:24px;align-items:center}
+.watch-page .detail-cover .cover{width:100%;height:100%}
+.watch-page .detail-cover .cover-image{width:100%;height:100%;object-fit:cover}
+.watch-page .watch-layout{margin-top:4px}
+.watch-page .player-panel,.watch-page .episode-panel{box-shadow:0 12px 32px rgba(0,0,0,.16)}
+.watch-page .player-screen iframe,.watch-page .player-screen video{display:block;width:100%;height:100%;min-height:330px;border:0;object-fit:contain;background:#030603}
+@media(max-width:760px){
+ .watch-page .detail-top{align-items:flex-start;gap:13px;padding-inline:12px}
+ .watch-page .detail-cover{width:108px}
+ .watch-page .watch-layout{grid-template-columns:minmax(0,1fr);grid-template-areas:"player" "episodes";padding-inline:10px}
+ .watch-page .player-screen{min-height:220px}
+ .watch-page .player-screen iframe,.watch-page .player-screen video{min-height:220px}
+}
