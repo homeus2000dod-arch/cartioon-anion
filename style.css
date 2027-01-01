@@ -849,24 +849,3 @@ img,video,iframe{max-width:100%}
   .game-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
   .recent-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
 }
-
-
-/* Anime-only cinematic homepage carousel */
-.anime-hero{isolation:isolate;min-height:clamp(470px,58vw,690px);padding:clamp(35px,6vw,78px) max(5vw,20px);display:grid;grid-template-columns:minmax(280px,.82fr) minmax(0,1.18fr);align-items:center;gap:clamp(22px,5vw,72px);background:radial-gradient(ellipse at 20% 50%,#163c26 0,transparent 58%),linear-gradient(120deg,#061009,#0a1b11 55%,#07100b)}
-.anime-hero .hero-copy{grid-column:1;grid-row:1;z-index:4;max-width:570px}
-.anime-hero-stage{grid-column:2;grid-row:1;position:relative;min-height:clamp(340px,43vw,530px);overflow:hidden;border:1px solid #8cff3855;border-radius:28px;background:linear-gradient(135deg,#142b1b,#080f0b);box-shadow:0 28px 90px #0009,0 0 45px #8cff3817;perspective:1000px}
-.anime-hero-slide{position:absolute;inset:0;opacity:0;animation:anionAnimeCarousel 35s infinite;animation-delay:calc(var(--slide-index)*7s);transform:scale(1.12) rotateY(5deg);filter:saturate(1.12)}
-.anime-hero-slide .cover{position:absolute;inset:0;width:100%;height:100%;border-radius:0;background:transparent}
-.anime-hero-slide .cover-image{width:100%;height:100%;object-fit:cover;display:block;filter:brightness(.78) contrast(1.06);transform:scale(1.02);animation:anionAnimeKenBurns 7s ease-in-out infinite alternate}
-.anime-hero-slide .cover-symbol{display:none}
-.anime-slide-title{position:absolute;z-index:2;right:22px;bottom:24px;max-width:75%;padding:9px 16px;border:1px solid #caff8b77;border-radius:12px;background:#061009bd;color:#f7ffe9;font-weight:900;font-size:clamp(13px,1.5vw,19px);backdrop-filter:blur(12px);box-shadow:0 8px 30px #0007}
-.anime-hero-shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#061009d9,transparent 43%),linear-gradient(90deg,#06100933,transparent 60%)}
-.anime-hero-label{position:absolute;z-index:3;top:18px;left:18px;padding:8px 13px;border:1px solid #caff8b66;border-radius:999px;background:#061009b8;color:#d7ffad;font-size:10px;font-weight:900;letter-spacing:2px;backdrop-filter:blur(10px)}
-.anime-hero-orbit{position:absolute;z-index:2;pointer-events:none;border:1px solid #a5ff6344;border-radius:50%;width:150%;height:35%;left:-25%;top:34%;transform:rotate(-28deg);animation:anionOrbit 18s linear infinite}
-.anime-hero-orbit.orbit-two{width:140%;height:26%;top:38%;transform:rotate(32deg);animation-direction:reverse;border-color:#52e6bf33}
-.anime-hero-orbit.orbit-three{width:110%;height:18%;top:41%;transform:rotate(75deg);border-color:#d2ff9b24}
-@keyframes anionAnimeCarousel{0%,2%{opacity:0;transform:scale(1.13) rotateY(5deg)}5%,17%{opacity:1;transform:scale(1.02) rotateY(0)}21%,100%{opacity:0;transform:scale(1.01) rotateY(-4deg)}}
-@keyframes anionAnimeKenBurns{from{transform:scale(1.02)}to{transform:scale(1.13)}}
-@keyframes anionOrbit{to{transform:rotate(332deg)}}
-@media(max-width:760px){.anime-hero{grid-template-columns:1fr;gap:22px;padding:30px 18px 42px}.anime-hero-stage{grid-column:1;grid-row:1;min-height:clamp(280px,78vw,420px);border-radius:20px}.anime-hero .hero-copy{grid-column:1;grid-row:2}.anime-hero .hero-copy h1{font-size:clamp(31px,9vw,46px)}.anime-hero-stage .anime-slide-title{right:12px;bottom:14px;max-width:88%}}
-@media(prefers-reduced-motion:reduce){.anime-hero-slide,.anime-hero-slide .cover-image,.anime-hero-orbit{animation:none}.anime-hero-slide:first-child{opacity:1}}
