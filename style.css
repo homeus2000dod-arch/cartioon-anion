@@ -1012,3 +1012,6 @@ img,video,iframe{max-width:100%}
 @keyframes anion-launch-spin{to{transform:rotate(360deg)}}
 @keyframes anion-launch-orbit{to{transform:rotate(360deg)}}
 @media(prefers-reduced-motion:reduce){.atomic-game-launch:before,.atomic-game-launch:after,.atomic-launch-mark i{animation:none!important}}
+
+/* itch.io game embed source link */
+.poki-screen .game-source-link{position:absolute;z-index:8;top:10px;inset-inline-end:10px;padding:7px 10px;border:1px solid #8ebd75;border-radius:9px;background:#0a1b10ed;color:#e9ffdf;font-size:10px;font-weight:800;text-decoration:none}.poki-screen .game-source-link:hover{background:#1b3b25}
