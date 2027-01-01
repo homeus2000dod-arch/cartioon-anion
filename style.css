@@ -991,3 +991,24 @@ img,video,iframe{max-width:100%}
 
 /* Kiz10 browser games launch and fallback */
 .poki-screen .game-source-link{position:absolute;z-index:8;top:10px;inset-inline-end:10px;padding:7px 10px;border:1px solid #8ebd75;border-radius:9px;background:#0a1b10ed;color:#e9ffdf;font-size:10px;font-weight:800;text-decoration:none}.poki-screen .game-source-link:hover{background:#1b3b25}.poki-screen .playkovo-start{z-index:6}
+
+/* CARTIOON-ANUON universal branded launch gate for external games */
+.poki-screen{isolation:isolate;contain:layout paint; background:#030a06;}
+.poki-screen .poki-iframe{display:block;width:100%;height:100%;min-height:390px;border:0;background:#030805;content-visibility:auto;}
+.poki-screen .atomic-game-launch{position:absolute;inset:0;z-index:10;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;width:100%;min-height:390px;padding:24px;border:0;border-radius:0;background:radial-gradient(ellipse at center,#173b24 0%,#07130b 48%,#020604 100%);color:#efffe8;cursor:pointer;overflow:hidden;}
+.poki-screen .atomic-game-launch:before,.poki-screen .atomic-game-launch:after{content:"";position:absolute;width:min(65vw,470px);aspect-ratio:1;border:1px solid #8cff3830;border-radius:50%;animation:anion-launch-orbit 18s linear infinite;pointer-events:none;}
+.poki-screen .atomic-game-launch:after{width:min(44vw,320px);border-color:#39d9cb30;animation-direction:reverse;animation-duration:12s;}
+.atomic-launch-mark{position:relative;z-index:1;width:126px;height:126px;display:grid;place-items:center;filter:drop-shadow(0 0 18px #8cff3866);}
+.atomic-launch-mark i{position:absolute;width:100%;height:38%;border:2px solid #aaff79;border-radius:50%;animation:anion-launch-spin 3s linear infinite;}
+.atomic-launch-mark i:nth-child(2){transform:rotate(60deg);border-color:#39d9cb;animation-direction:reverse;}
+.atomic-launch-mark i:nth-child(3){transform:rotate(120deg);border-color:#d4ff91;animation-duration:4s;}
+.atomic-launch-core{width:17px;height:17px;border-radius:50%;background:#c8ff9c;box-shadow:0 0 22px #8cff38;}
+.atomic-game-launch strong,.atomic-game-launch b,.atomic-game-launch small,.atomic-game-launch .playkovo-start-label{position:relative;z-index:1;}
+.atomic-game-launch strong{font-size:12px;letter-spacing:.18em;color:#baff90;}
+.atomic-game-launch b{font-size:20px;letter-spacing:.12em;}
+.atomic-game-launch small{font-size:11px;color:#c3d7c5;}
+.atomic-game-launch .playkovo-start-label{margin-top:8px;padding:11px 23px;border:1px solid #8cff38;border-radius:999px;background:#163c22;color:#efffe8;font-style:normal;font-size:12px;font-weight:800;}
+.atomic-game-launch:hover .atomic-launch-mark{transform:scale(1.06);transition:transform .2s ease;}
+@keyframes anion-launch-spin{to{transform:rotate(360deg)}}
+@keyframes anion-launch-orbit{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.atomic-game-launch:before,.atomic-game-launch:after,.atomic-launch-mark i{animation:none!important}}
