@@ -693,7 +693,7 @@ body.entry-locked{overflow:hidden}
 
 
 /* AniOn game cards: image-only until hover, keyboard focus, or touch reveal. */
-.game-card:has(.game-cover-image) .game-cover-title{opacity:0;transform:translateY(9px);}
+.game-card:has(.game-cover-image) .game-cover-title{opacity:1;transform:translateY(0);}
 .game-card:hover .game-cover-title,.game-card:focus-visible .game-cover-title,.game-card.title-revealed .game-cover-title{opacity:1;transform:translateY(0);}
 .game-cover-title{pointer-events:none;}
 @media(hover:none) and (pointer:coarse){.game-card:active .game-cover-title{opacity:1;transform:translateY(0);}}
@@ -973,3 +973,18 @@ img,video,iframe{max-width:100%}
  .watch-page .player-screen{min-height:220px}
  .watch-page .player-screen iframe,.watch-page .player-screen video{min-height:220px}
 }
+
+/* CARTIOON ANUON clean game-card labels and branded launch surface */
+.game-card{display:flex;flex-direction:column;min-width:0;padding:0;text-align:inherit;cursor:pointer;transition:transform .2s ease,box-shadow .2s ease;}
+.game-card .game-art{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;}
+.game-card .game-cover-art,.game-card .game-cover-art img,.game-card .game-cover-image{display:block;width:100%;height:100%;}
+.game-card .game-cover-image{object-fit:cover;}
+.game-card .game-cover-title{opacity:1!important;transform:none!important;bottom:0;z-index:2;padding:26px 8px 9px;font-size:clamp(10px,1vw,13px);}
+.game-card .game-card-name{display:block;width:100%;min-height:39px;padding:8px 7px;color:#f2f8ee;background:#101d15;font-size:12px;font-weight:800;line-height:1.5;text-align:center;overflow-wrap:anywhere;}
+.game-card .game-hover-preview{display:none!important;}
+.game-card:hover .game-card-name,.game-card:focus-visible .game-card-name{color:#d8ffb9;background:#172b1c;}
+/* The game host controls its own ads; keep our page chrome and launch screen branded. */
+.game-brand-launch{display:grid;place-items:center;gap:12px;min-height:100%;width:100%;padding:24px;background:radial-gradient(circle at center,#173c22,#050906 72%);color:#eaffdf;text-align:center;}
+.game-brand-launch img{width:76px;height:76px;object-fit:contain;filter:drop-shadow(0 0 18px #70c84b66);}
+.game-brand-launch strong{font-size:18px;letter-spacing:.04em;}
+@media(max-width:460px){.game-card .game-card-name{font-size:11px;min-height:36px;}}
