@@ -80,6 +80,38 @@
   <div id="entryAtomTransition" class="entry-atom-transition" aria-hidden="true"><div class="entry-atom transition-atom"><i class="entry-core"></i><i class="entry-orbit orbit-x"><b></b></i><i class="entry-orbit orbit-y"><b></b></i><i class="entry-orbit orbit-z"><b></b></i><i class="entry-halo"></i></div></div>
   <div class="entry-flash" aria-hidden="true"></div>
 </div>
+<script>
+(function(){
+  const button=document.getElementById('beginAdventure');
+  const intro=document.getElementById('entryIntro');
+  const login=document.getElementById('entryLogin');
+  const transition=document.getElementById('entryAtomTransition');
+  if(!button||!intro||!login)return;
+  button.addEventListener('click',function(event){
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    if(button.dataset.started==='1')return;
+    button.dataset.started='1';
+    button.disabled=true;
+    const reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const finish=function(){
+      intro.hidden=true;
+      login.hidden=false;
+      login.classList.remove('entry-login-in');
+      void login.offsetWidth;
+      login.classList.add('entry-login-in');
+      transition&&transition.classList.remove('active');
+      button.disabled=false;
+      button.dataset.started='0';
+    };
+    if(!reduced){
+      document.getElementById('entryExperience')?.classList.add('entry-charging');
+      transition&&transition.classList.add('active');
+      window.setTimeout(finish,650);
+    }else finish();
+  },true);
+})();
+</script>
 <header class="topbar">
 <a class="brand" href="#home" aria-label="CARTIOON-ANUON الرئيسية">
 <img src="assets/cartioon-anion-logo-animated.webp" alt="شعار CARTIOON و ANUON بالتاجين الذهبيين" width="120" height="80" fetchpriority="high" decoding="async" draggable="false">
@@ -228,7 +260,7 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
 <script src="supabase-config.js" defer></script>
 <script src="i18n.js" defer></script>
-<script src="app.js?v=20261229-previews2" defer></script>
+<script src="app.js?v=20270101-entryfix1" defer></script>
 <script src="archive-bag.js" defer></script>
 </body>
 </html>
