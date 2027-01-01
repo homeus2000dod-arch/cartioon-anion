@@ -1,5 +1,5 @@
 /* CARTIOON ANION — resilient cache; never fail install because one optional asset is absent. */
-const CACHE='cartioon-anion-v23';
+const CACHE='cartioon-anion-v24';
 const FILES=[
  './','./index.html','./style.css','./app.js','./archive-bag.js','./sw.js',
  './manifest.webmanifest','./i18n.js','./engine.js',
